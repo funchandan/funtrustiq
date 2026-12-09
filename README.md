@@ -2,6 +2,8 @@
 
 **Live demo:** https://funchandan.github.io/funtrustiq/
 
+**Redesign preview:** https://funchandan.github.io/funtrustiq/redesign/
+
 **Website v2 (spec):** see [`docs/v2/SPEC.md`](docs/v2/SPEC.md) — craft bar from the Sharplink Loom walkthrough, remapped to FundTrustIQ brand.
 
 **Website v2 (implementation, held):** branch [`cursor/website-v2-frontend-9932`](https://github.com/funchandan/funtrustiq/tree/cursor/website-v2-frontend-9932) — Vite + Three.js frontend from #4, kept for a later deploy. `main` serves v1 until then.
@@ -17,6 +19,7 @@ js/vendor/lenis.min.js  Lenis 1.3.27 (MIT) inertia scroll
 css/lenis.css       Lenis rules so it does not fight native sticky or CSS smooth scroll
 assets/img          logo-mark.svg (vector redraw of the deck logo), favicon, boardroom.jpg (from deck p.8)
 assets/fonts        Fraunces (display), Manrope (text), both OFL
+redesign/           alternate static redesign served at /redesign/
 BRAND.md            brand + component guidelines
 ```
 

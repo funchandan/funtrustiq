@@ -23,6 +23,12 @@ jobs:
           test -f css/site.css
           test -f css/tokens.css
           test -f js/main.js
+          test -f redesign/index.html
+          test -f redesign/style.css
+          test -f redesign/story.js
+          test -f redesign/timeline.js
+          test -f redesign/assets/fundtrustiq-logo.svg
+          test -f redesign/assets/inter-tight.woff2
           mkdir -p _site
           rsync -a \
             --exclude='.git/' \
@@ -33,3 +39,9 @@ jobs:
           test -f _site/index.html
           test -f _site/css/site.css
           test -f _site/js/main.js
+          test -f _site/redesign/index.html
+          test -f _site/redesign/style.css
+          test -f _site/redesign/story.js
+          test -f _site/redesign/timeline.js
+          test -f _site/redesign/assets/fundtrustiq-logo.svg
+          test -f _site/redesign/assets/inter-tight.woff2
