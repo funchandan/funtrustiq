@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.replace("no-js","js")</script>
 <link rel="stylesheet" href="css/tokens.css?v=17">
-<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="css/site.css?v=18">
 <link rel="stylesheet" href="css/lenis.css">
 </head>
 <body>
@@ -78,15 +78,22 @@
       <span class="brand__word">FundTrust<span> IQ</span></span>
     </a>
     <nav class="nav__links" aria-label="Primary">
-      <a class="nav__link" href="#demo">Product</a>
-      <a class="nav__link" href="#modules">Governance</a>
       <a class="nav__link" href="#modules">Platform</a>
+      <a class="nav__link" href="#solutions">Solutions</a>
+      <a class="nav__link" href="#security">Security &amp; Trust</a>
+      <a class="nav__link" href="#resources">Resources</a>
+      <a class="nav__link" href="#about">About</a>
     </nav>
-    <a class="nav__cta link-u" href="#contact">Request a demo</a>
+    <a class="nav__cta" href="#contact">Request a Demo</a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-    <a href="#demo">Product</a><a href="#modules">Platform</a><a href="#modules">Governance</a><a href="#contact">Request a demo ↳</a>
+    <a href="#modules">Platform</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#security">Security &amp; Trust</a>
+    <a href="#resources">Resources</a>
+    <a href="#about">About</a>
+    <a class="mobile-menu__cta" href="#contact">Request a Demo</a>
   </div>
 </header>
 
@@ -96,13 +103,7 @@
   <div class="hero__art" aria-hidden="true" data-hero-art></div>
   <div class="hero__copy wrap">
     <p class="eyebrow reveal">1940 Act–native intelligence</p>
-    <!--
-      Hero time-savings toggle. Leave data-less-time empty until an approved
-      figure exists. Set data-less-time="40" to render
-      "in up to 40% less time" (any positive number works). main.js applies
-      it before the word-split reveal. See README.
-    -->
-    <h1 id="hero-h" class="display split" data-split data-less-time="">Confident &amp; trustable decision making insights for board governance, compliant with 1940 Governance Act.</h1>
+    <h1 id="hero-h" class="display split" data-split>Where trust meets innovation</h1>
     <a class="cta reveal" style="--d:.35s" href="#demo">See it operate <span class="cta__arr" aria-hidden="true">↳</span></a>
   </div>
 </section>
@@ -255,46 +256,79 @@
           </div>
         </div>
 
-        <div role="tabpanel" id="dp-4" aria-labelledby="dt-4" class="scene" data-scene="evidence" tabindex="0" hidden>
-          <aside class="os__side" aria-hidden="true">
+        <div role="tabpanel" id="dp-4" aria-labelledby="dt-4" class="scene scene--evidence" data-scene="evidence" tabindex="0" hidden>
+          <div class="ev-nav" role="tablist" aria-label="Evidence views">
             <div class="os__brand">Sample Trust</div>
-            <div class="os__item is-on"><span class="os__mark"></span>Findings</div>
-            <div class="os__item"><span class="os__mark"></span>Actions</div>
-            <div class="os__item"><span class="os__mark"></span>Audit trail</div>
-          </aside>
+            <button type="button" class="os__item is-on" id="ev-tab-findings" role="tab" data-ev-tab aria-controls="ev-findings" aria-selected="true" tabindex="0"><span class="os__mark" aria-hidden="true"></span>Findings</button>
+            <button type="button" class="os__item" id="ev-tab-actions" role="tab" data-ev-tab aria-controls="ev-actions" aria-selected="false" tabindex="-1"><span class="os__mark" aria-hidden="true"></span>Actions</button>
+            <button type="button" class="os__item" id="ev-tab-audit" role="tab" data-ev-tab aria-controls="ev-audit" aria-selected="false" tabindex="-1"><span class="os__mark" aria-hidden="true"></span>Audit trail</button>
+          </div>
           <div class="os__main">
             <div class="os__tool">
-              <div><strong>Evidence and actions</strong><div class="sub">Source-linked · sample series</div></div>
+              <div><strong>Evidence and actions</strong><div class="sub">Illustrative sample · Sample Trust / Sample Series</div></div>
+              <span class="hv">Human validation</span>
             </div>
             <div class="scene__skel" aria-hidden="true"><span class="sk sk--lg"></span><span class="sk"></span><span class="sk sk--md"></span><span class="sk"></span><span class="sk sk--sm"></span></div>
             <div class="scene__body ev">
-              <article class="finding">
-                <p class="k">Finding</p>
-                <h3>Expense-cap language differs from the prior period response.</h3>
-                <button type="button" class="cite" data-cite="demo-passage">View source · 15(c) response</button>
-              </article>
-              <article class="actioncard late">
-                <p class="k">Action</p>
-                <h3>Confirm the revised cap language with independent counsel</h3>
-                <dl class="meta">
-                  <div><dt>Owner</dt><dd>Board support (sample)</dd></div>
-                  <div><dt>Status</dt><dd><span class="pill">Open</span></dd></div>
-                  <div><dt>Due</dt><dd>Sample date</dd></div>
-                </dl>
-              </article>
-              <article class="audit late">
-                <p class="k">Audit trail</p>
-                <ol>
-                  <li><time datetime="09:14">09:14</time> Source linked to the 15(c) response</li>
-                  <li><time datetime="09:14">09:14</time> Human validation requested</li>
-                  <li><time datetime="09:16">09:16</time> Action opened and assigned</li>
-                </ol>
-              </article>
-              <article id="demo-passage" class="passage" tabindex="-1">
-                <p class="k">Source passage · 15(c) contract response</p>
-                <p>The adviser describes the contract renewal for the sample series. Services continue on the same schedule.</p>
-                <p><mark class="mark">The expense-cap paragraph was revised since the prior period response.</mark></p>
-              </article>
+              <div role="tabpanel" id="ev-findings" class="ev-panel" data-ev-panel aria-labelledby="ev-tab-findings">
+                <article class="finding" id="ev-finding-summary">
+                  <p class="k">Finding · illustrative sample</p>
+                  <h3>The expense-cap carve-out changed. The advisory fee schedule did not.</h3>
+                  <p class="finding__p">In the prior-period 15(c) response, Sample Series limited total annual operating expenses with no exclusion. The current response keeps that cap and carves out acquired fund fees and expenses and extraordinary expenses. Services continue. The fee table itself is unchanged.</p>
+                  <div class="why">
+                    <p class="k">Why it warrants trustee review</p>
+                    <p>Section 15(c) calls for the information reasonably necessary to consider the advisory contract. A carve-out changes which costs the cap absorbs, so it bears on the Gartenberg comparison of fees and services — including whether economies of scale reach the fund and whether the peer set is complete. The same response still omits the newest share class from that peer set. This flags the passage for review. It is not a recommendation, and it is not a board decision.</p>
+                  </div>
+                  <button type="button" class="cite" data-cite="demo-passage" aria-controls="demo-passage" aria-expanded="false">View source · Section 4, page 7</button>
+                </article>
+                <article id="demo-passage" class="passage" tabindex="-1" hidden>
+                  <div class="passage__top">
+                    <p class="k">Source passage · illustrative sample</p>
+                    <button type="button" class="passage__back" data-passage-close>Back to finding</button>
+                  </div>
+                  <p class="passage__ref">15(c) contract response · Sample Series · Section 4, Expense limitation and fee waiver · page 7. Compared with the prior-period response on file. Sample language, not a live fund term.</p>
+                  <div class="diff">
+                    <div class="diff__col diff__col--prior">
+                      <p class="diff__k">Prior period</p>
+                      <p>The Adviser has agreed to waive its advisory fee and/or reimburse expenses of Sample Series so that total annual fund operating expenses do not exceed the stated cap. <span class="mark mark--prior">The cap applies to all operating expenses of the Series.</span></p>
+                    </div>
+                    <div class="diff__col diff__col--now">
+                      <p class="diff__k">Current period</p>
+                      <p>The Adviser has agreed to waive its advisory fee and/or reimburse expenses of Sample Series so that total annual fund operating expenses do not exceed the stated cap. <mark class="mark">The cap excludes acquired fund fees and expenses and extraordinary expenses.</mark> The advisory fee schedule is unchanged from the prior-period response.</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div role="tabpanel" id="ev-actions" class="ev-panel" data-ev-panel aria-labelledby="ev-tab-actions" hidden>
+                <article class="actioncard">
+                  <p class="k">Action · illustrative sample</p>
+                  <h3>Confirm the carve-out and the peer-set gap before the 15(c) discussion</h3>
+                  <p class="finding__p">Ask whether the new exclusion changes the comparative-fee analysis, and whether the newest share class must be added to the peer set before the meeting.</p>
+                  <dl class="rec">
+                    <div><dt>Follow-up</dt><dd>Written confirmation of the carve-out and the peer set</dd></div>
+                    <div><dt>Assigned</dt><dd>Independent Counsel</dd></div>
+                    <div><dt>Coordinator</dt><dd>Board Support</dd></div>
+                    <div><dt>Checkpoint</dt><dd>Pre-meeting confirmation</dd></div>
+                    <div><dt>Agenda</dt><dd>02 · 15(c) contract and fee decisions</dd></div>
+                    <div><dt>Validation</dt><dd><span class="pill">Pending human validation</span></dd></div>
+                    <div><dt>If still open</dt><dd>Escalates to the Contract Committee and carries forward on the board record</dd></div>
+                  </dl>
+                </article>
+              </div>
+              <div role="tabpanel" id="ev-audit" class="ev-panel" data-ev-panel aria-labelledby="ev-tab-audit" hidden>
+                <article class="audit">
+                  <p class="k">Audit trail · illustrative sample cycle</p>
+                  <h3>From intake to a board record that can be exported</h3>
+                  <ol class="trail">
+                    <li><time datetime="09:02">09:02</time><span><strong>Intake receipt.</strong> The Fund Adviser 15(c) response is received through the secure gateway and matched to the prior-period file.</span></li>
+                    <li><time datetime="09:08">09:08</time><span><strong>AI delta.</strong> The expense-cap paragraph is compared. The carve-out is flagged. The fee schedule is unchanged.</span></li>
+                    <li><time datetime="09:11">09:11</time><span><strong>Source citation.</strong> The finding is linked to Section 4, page 7, and to the matching prior-period paragraph.</span></li>
+                    <li><time datetime="09:14">09:14</time><span><strong>Human checkpoint.</strong> Board Support is asked to validate the reading before it is briefed. Status: pending.</span></li>
+                    <li><time datetime="09:16">09:16</time><span><strong>Action assigned.</strong> Follow-up opens for Independent Counsel, linked to agenda item 02, due at pre-meeting confirmation.</span></li>
+                    <li><time datetime="09:18">09:18</time><span><strong>Export readiness.</strong> Finding, citation, validation state, and open action are packaged for the board record once a person validates the reading. Nothing here is a decision.</span></li>
+                  </ol>
+                </article>
+              </div>
             </div>
           </div>
         </div>
@@ -507,6 +541,153 @@
   </div>
 </section>
 
+<!-- ───────────── SOLUTIONS ───────────── -->
+<section class="band band--tint" id="solutions" aria-labelledby="sol-h">
+  <div class="wrap band__head">
+    <div>
+      <p class="eyebrow reveal">The solution</p>
+      <h2 id="sol-h" class="h2 reveal">From static board books to continuous governance intelligence</h2>
+    </div>
+    <p class="body reveal">FundTrustIQ connects fund-board materials, workflows, and evidence into one secure, AI-enabled governance operating environment.</p>
+  </div>
+  <div class="wrap">
+    <ol class="band__grid">
+      <li class="reveal">
+        <p class="k">Connect</p>
+        <h3>Single management portal</h3>
+        <p>Ingest, organize, validate, and route materials from internal and service-provider sources. One governed workspace.</p>
+      </li>
+      <li class="reveal" style="--d:.06s">
+        <p class="k">Orchestrate</p>
+        <h3>Across the trust’s partners</h3>
+        <p>Integrate data and documents across Legal, Compliance, Custodian, and Distribution so the investment adviser can support board-report submissions without duplicate requests.</p>
+      </li>
+      <li class="reveal" style="--d:.12s">
+        <p class="k">Understand</p>
+        <h3>A reading assistant for the board</h3>
+        <p>AI summarizes documents, answers questions against them, redlines against the board’s rules, and keeps annotations with the materials. Each board member can use it as a preparation companion.</p>
+      </li>
+      <li class="reveal" style="--d:.18s">
+        <p class="k">Evidence</p>
+        <h3>Records that stay source-linked</h3>
+        <p>Exception monitoring, reporting, and analytics preserve decisions, actions, controls, and audit-ready records — each one traceable to its source.</p>
+      </li>
+    </ol>
+    <ul class="outcomes reveal" aria-label="What changes">
+      <li>Less manual preparation</li>
+      <li>Faster pre-read</li>
+      <li>Earlier issue visibility</li>
+      <li>Defensible oversight</li>
+    </ul>
+    <p class="band__note reveal">AI assists with review and preparation. Trustees retain independent judgment and final decision authority.</p>
+  </div>
+</section>
+
+<!-- ───────────── SECURITY & TRUST ───────────── -->
+<section class="band" id="security" aria-labelledby="sec-h">
+  <div class="wrap band__head">
+    <div>
+      <p class="eyebrow reveal">Security &amp; trust</p>
+      <h2 id="sec-h" class="h2 reveal">A secure workspace, with the record attached</h2>
+    </div>
+    <p class="body reveal">Purpose-built for 1940 Act governance — not a generic portal for handing out documents. Oversight evidence stays in one place, with a role on it and a source behind it.</p>
+  </div>
+  <div class="wrap">
+    <ul class="band__grid">
+      <li class="reveal">
+        <h3>Secure workspace</h3>
+        <p>Board materials, committee workflows, fund data, and oversight evidence live in one governed environment.</p>
+      </li>
+      <li class="reveal" style="--d:.06s">
+        <h3>Role-based access</h3>
+        <p>Trustees, officers, advisers, and fund-service partners each work from the view their role requires.</p>
+      </li>
+      <li class="reveal" style="--d:.12s">
+        <h3>Audit trail</h3>
+        <p>Source-linked outputs, approvals, actions, and records stay together so a matter can be traced after the meeting.</p>
+      </li>
+      <li class="reveal" style="--d:.18s">
+        <h3>Source traceability</h3>
+        <p>Summaries, comparisons, and exceptions point back to the passage, version, and document they came from.</p>
+      </li>
+    </ul>
+    <p class="band__note reveal">All paid plans include the core governance platform, secure workspace, audit trail, and role-based access. AI prepares, compares, flags, and documents. Trustees retain independent judgment and final decision authority.</p>
+  </div>
+</section>
+
+<!-- ───────────── RESOURCES ───────────── -->
+<section class="band band--tint" id="resources" aria-labelledby="res-h">
+  <div class="wrap band__head">
+    <div>
+      <p class="eyebrow reveal">Resources</p>
+      <h2 id="res-h" class="h2 reveal">From discovery to live governance</h2>
+    </div>
+    <p class="body reveal">Three steps, from a workflow assessment to a live board. Explorer is a 30-day guided evaluation: one fund, full platform access, and all AI skills.</p>
+  </div>
+  <div class="wrap">
+    <ol class="steps">
+      <li class="reveal">
+        <span class="steps__n">01</span>
+        <div>
+          <h3>Discover</h3>
+          <p>Governance workflow and AI-skill assessment. Review board materials and workflows, name a priority committee use case, and map data sources, users, controls, and integration needs.</p>
+        </div>
+      </li>
+      <li class="reveal" style="--d:.06s">
+        <span class="steps__n">02</span>
+        <div>
+          <h3>Configure &amp; validate</h3>
+          <p>Configure a pilot with validated use cases. Set workspaces, roles, and document taxonomy. Apply the relevant AI skills and governance controls, then validate outputs with board support, compliance, and advisers.</p>
+        </div>
+      </li>
+      <li class="reveal" style="--d:.12s">
+        <span class="steps__n">03</span>
+        <div>
+          <h3>Launch &amp; scale</h3>
+          <p>Production deployment and an expansion roadmap. Launch live board and committee workflows, onboard trustees, officers, and service providers, and measure adoption, preparation time, exceptions, and follow-through.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="band__links reveal">
+      <a class="cta cta--sm" href="#demo">See the operating model <span class="cta__arr" aria-hidden="true">↳</span></a>
+      <a class="cta cta--sm" href="#contact">Start the 30-day evaluation <span class="cta__arr" aria-hidden="true">↳</span></a>
+    </p>
+  </div>
+</section>
+
+<!-- ───────────── ABOUT ───────────── -->
+<section class="band" id="about" aria-labelledby="about-h">
+  <div class="wrap band__head">
+    <div>
+      <p class="eyebrow reveal">About</p>
+      <h2 id="about-h" class="h2 reveal">Governance intelligence for mutual fund and ETF boards</h2>
+    </div>
+    <p class="body reveal">FundTrustIQ is an AI-native governance platform for mutual fund and ETF boards, multi-series trusts, and their service ecosystem. It turns board materials, fund data, committee workflows, and oversight evidence into one secure operating environment.</p>
+  </div>
+  <div class="wrap">
+    <p class="band__lead reveal">Mutual fund and ETF boards oversee more than $70T in assets, yet rely on generic portals built for document distribution — not 1940 Act governance.</p>
+    <ul class="band__grid band__grid--2">
+      <li class="reveal">
+        <h3>Manual coordination across providers</h3>
+        <p>Board support staff spend cycles collecting, reconciling, and validating materials.</p>
+      </li>
+      <li class="reveal" style="--d:.06s">
+        <h3>Static board books hide change</h3>
+        <p>Trustees receive documents, not connected insight into deltas, trends, and exceptions.</p>
+      </li>
+      <li class="reveal" style="--d:.12s">
+        <h3>Reactive compliance oversight</h3>
+        <p>Issues often surface late, after reports are compiled or meetings are underway.</p>
+      </li>
+      <li class="reveal" style="--d:.18s">
+        <h3>Fragmented evidence and actions</h3>
+        <p>Decisions, follow-ups, source documents, and approvals are difficult to trace end to end.</p>
+      </li>
+    </ul>
+    <p class="band__note reveal">There is no vertical-native board-governance platform. FundTrustIQ is built for the people who do this work: the board of trustees, the trust COO and CFO, compliance, legal, the custodian, transfer agent, administrator, distributor, auditor, and the fund sponsor, investment adviser, and sub-adviser.</p>
+  </div>
+</section>
+
 <!-- ───────────── ROLES MARQUEE ───────────── -->
 <section class="strip" aria-label="Who uses FundTrustIQ">
   <p class="strip__label">One workspace.<br>Every trust party.</p>
@@ -536,13 +717,13 @@
       <a class="brand" href="#top" aria-label="FundTrust IQ home"><img src="assets/img/logo-mark.svg" alt="" width="30" height="26"><span class="brand__word">FundTrust<span> IQ</span></span></a>
       <p class="foot__tag">Where trust meets innovation</p>
     </div>
-    <nav aria-label="Footer"><a class="link-u" href="#demo">Product</a><a class="link-u" href="#modules">Governance</a><a class="link-u" href="#modules">Platform</a><a class="link-u" href="#contact">Request a demo</a></nav>
+    <nav aria-label="Footer"><a class="link-u" href="#modules">Platform</a><a class="link-u" href="#solutions">Solutions</a><a class="link-u" href="#security">Security &amp; Trust</a><a class="link-u" href="#resources">Resources</a><a class="link-u" href="#about">About</a><a class="link-u" href="#contact">Request a Demo</a></nav>
     <address><a class="link-u" href="mailto:hello@fundtrustiq.com">hello@fundtrustiq.com</a><a class="link-u" href="tel:+14159350474">+1 415-935-0474</a><a class="link-u" href="https://www.fundtrustiq.com">www.fundtrustiq.com</a></address>
   </div>
   <div class="wrap foot__base"><span>© <span data-year>2026</span> FundTrustIQ</span><span>Patent pending</span></div>
 </footer>
 
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/main.js?v=17" defer></script>
+<script src="js/main.js?v=18" defer></script>
 </body>
 </html>
