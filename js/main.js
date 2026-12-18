@@ -6,18 +6,9 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
 
-  /* Hero time-savings toggle: #hero-h[data-less-time].
-     Empty attribute leaves the clause out. "40" renders "in up to 40% less time".
-     Only a finite number greater than zero is inserted. See README. */
-  const heroH = $('#hero-h');
-  if (heroH) {
-    const raw = heroH.getAttribute('data-less-time');
-    const n = raw == null || String(raw).trim() === '' ? NaN : Number(raw);
-    if (Number.isFinite(n) && n > 0) {
-      const next = heroH.innerHTML.replace('tracked actions,', `tracked actions in up to ${Math.round(n)}% less time,`);
-      if (next !== heroH.innerHTML) { heroH.innerHTML = next; heroH.classList.add('has-metric'); }
-    }
-  }
+  /* Hero is the fixed brand line. It is only word-split below.
+     The old data-less-time substitution looked for a sentence this headline
+     no longer uses, and the deck does not approve a time-savings figure. */
 
   /* ── Split headline into masked words. NBSP stays inside a word so "1940 Act" won't break. ── */
   $$('[data-split]').forEach(el => {
@@ -318,7 +309,7 @@
   const STEP_MS = 7800;
   const demo = $('[data-demo]');
   if (demo) {
-    const tabs = $$('[role="tab"]', demo);
+    const tabs = $$('.demo__tabs [role="tab"]', demo);
     const panels = tabs.map(t => d.getElementById(t.getAttribute('aria-controls')));
     const autoBtn = $('[data-demo-auto]', demo);
     const autoLabel = $('[data-demo-auto-label]', demo);
@@ -388,10 +379,52 @@
       };
       step();
     };
+    const evTabs = $$('[data-ev-tab]', demo);
+    const passage = $('#demo-passage', demo);
+    const findingSummary = $('#ev-finding-summary', demo);
+    const setPassage = open => {
+      if (!passage || !findingSummary) return;
+      passage.hidden = !open;
+      findingSummary.hidden = open;
+      const citeBtn = $('[data-cite]', demo);
+      if (citeBtn) citeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) return;
+      passage.classList.remove('is-jumped');
+      void passage.offsetWidth;
+      passage.classList.add('is-jumped');
+      const scroller = passage.closest('.os__main');
+      if (scroller) scroller.scrollTop = 0;
+      passage.focus({ preventScroll: true });
+    };
+    const showEv = (panelId, focusTab) => {
+      setPassage(false);
+      evTabs.forEach(tab => {
+        const on = tab.getAttribute('aria-controls') === panelId;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.classList.toggle('is-on', on);
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focusTab) tab.focus();
+      });
+      $$('[data-ev-panel]', demo).forEach(panel => { panel.hidden = panel.id !== panelId; });
+    };
+    evTabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => showEv(tab.getAttribute('aria-controls')));
+      tab.addEventListener('keydown', e => {
+        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        let n = null;
+        if (dir) n = (i + dir + evTabs.length) % evTabs.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = evTabs.length - 1;
+        if (n == null) return;
+        e.preventDefault();
+        showEv(evTabs[n].getAttribute('aria-controls'), true);
+      });
+    });
     const show = i => {
       index = i;
       token++;
       clearTimers();
+      if (panels[i] && panels[i].dataset.scene === 'evidence') showEv('ev-findings');
       tabs.forEach((tab, n) => {
         const on = n === i;
         tab.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -439,13 +472,15 @@
       os.addEventListener('click', e => {
         const cite = e.target.closest('[data-cite]');
         if (cite) {
-          const el = d.getElementById(cite.getAttribute('data-cite'));
-          if (!el) return;
-          el.classList.remove('is-jumped');
-          void el.offsetWidth;
-          el.classList.add('is-jumped');
-          el.focus({ preventScroll: true });
-          el.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+          if (!d.getElementById(cite.getAttribute('data-cite'))) return;
+          showEv('ev-findings');
+          setPassage(true);
+          return;
+        }
+        if (e.target.closest('[data-passage-close]')) {
+          setPassage(false);
+          const citeBtn = $('[data-cite]', demo);
+          if (citeBtn) citeBtn.focus({ preventScroll: true });
           return;
         }
         const role = e.target.closest('[data-role]');
