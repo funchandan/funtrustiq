@@ -1,6 +1,6 @@
 /* Platform flow, AI map, meetings, security, contact. */
 
-.platform,.aimap,.security,.contact{padding-block:var(--section-y);background:transparent;color:var(--ink)}
+.platform,.aimap,.contact{padding-block:var(--section-y);background:transparent;color:var(--ink)}
 .platform .h2,.aimap .h2,.security .h2,.contact .h2,.meetings .h2{max-width:18ch;margin-bottom:var(--sp-4)}
 .platform .lead,.aimap .lead,.security .lead,.contact .lead,.meetings .lead{margin-bottom:var(--sp-7)}
 .flow__out{margin-top:var(--sp-7);color:var(--ink);font-size:var(--fs-body);max-width:68ch}
@@ -82,11 +82,24 @@
 .meetings__k{font-size:var(--fs-label);font-weight:var(--fw-label);letter-spacing:var(--tracking-label);color:var(--brand-sky);margin:var(--sp-3) 0 var(--sp-2)}
 .meetings__detail p:not(.meetings__k){color:var(--ink-invert);font-size:var(--fs-body);max-width:60ch}
 
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.trust li{padding:var(--sp-5) var(--sp-5) var(--sp-5) 0;border-right:1px solid var(--line)}
-.trust li:last-child{border-right:0;padding-right:0}
-.trust h3{margin-bottom:var(--sp-2)}
-.trust p{color:var(--ink-2);font-size:var(--fs-small);line-height:var(--lh-small);max-width:24ch}
+.security{padding-block:var(--section-y);background:var(--ink);color:var(--ink-invert);border-top:1px solid rgba(255,255,255,.14)}
+.security :focus-visible{outline-color:var(--focus-dark)}
+.security .h2{color:var(--ink-invert)}
+.security .lead,.security .note{color:var(--ink-invert-2)}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid rgba(255,255,255,.14);background:transparent}
+.trust__cell{display:flex;flex-direction:column;justify-content:space-between;min-height:17.5rem;padding:clamp(1.35rem,2.4vw,2rem);border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);background:transparent;transition:background-color var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out)}
+.trust__cell:nth-child(2n){border-right:0}
+.trust__cell:nth-child(n+3){border-bottom:0}
+.trust__top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.trust__icon{width:2rem;height:2rem;color:var(--brand-sky);flex:none;transition:color var(--dur-2) var(--ease-out)}
+.trust__n{font-family:var(--font-display);font-weight:var(--fw-display);font-size:1.25rem;line-height:1;letter-spacing:.04em;color:var(--brand-sky);font-variant-numeric:tabular-nums}
+.trust__copy{margin-top:clamp(2.4rem,5vw,4.25rem)}
+.trust h3{margin-bottom:var(--sp-2);color:var(--ink-invert);font-weight:700}
+.trust p{color:#d5e2f0;font-size:var(--fs-small);line-height:var(--lh-small);max-width:34ch;text-wrap:pretty}
+@media (hover:hover){
+  .trust__cell:hover{background:rgba(88,188,235,.07);border-color:rgba(255,255,255,.28)}
+  .trust__cell:hover .trust__icon,.trust__cell:hover .trust__n{color:#7dcdf0}
+}
 
 .contact__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,3vw,3.5rem);align-items:start}
 .steps{display:grid;gap:var(--sp-5);margin-top:var(--sp-6)}
@@ -100,9 +113,6 @@
 @media (max-width:1100px){
   .aimap__comms,.aimap__found{grid-template-columns:repeat(2,minmax(0,1fr))}
   .meetings__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trust{grid-template-columns:1fr 1fr}
-  .trust li:nth-child(2){border-right:0}
-  .trust li:nth-child(1),.trust li:nth-child(2){border-bottom:1px solid var(--line)}
 }
 @media (max-width:900px){
   .phase{grid-template-columns:1fr;min-height:0;gap:var(--sp-5);padding-block:var(--sp-6)}
@@ -123,7 +133,11 @@
   .illu__canvas{min-height:28.5rem}
 }
 @media (max-width:560px){
-  .aimap__outs,.aimap__comms,.aimap__found,.meetings__grid,.trust{grid-template-columns:1fr}
-  .trust li{border-right:0;border-bottom:1px solid var(--line);padding-right:0}
-  .trust li:last-child{border-bottom:0}
+  .aimap__outs,.aimap__comms,.aimap__found,.meetings__grid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .trust{grid-template-columns:1fr}
+  .trust__cell,.trust__cell:nth-child(2n),.trust__cell:nth-child(n+3){border-right:0;border-bottom:1px solid rgba(255,255,255,.14);min-height:14.5rem}
+  .trust__cell:last-child{border-bottom:0}
+  .trust__copy{margin-top:2.1rem}
 }

@@ -255,38 +255,50 @@
     });
   };
 
-  /* ── Brand-blue glow: trails the cursor and shifts hue through Platform ── */
+  /* ── Brand-blue glow: trails the cursor and shifts hue through Platform and AI Map ── */
   const glow = $('[data-glow]');
   const glowOrb = glow ? $('.page-glow__orb', glow) : null;
-  const glowHost = $('#modules');
+  const glowStart = $('#modules');
+  const glowEnd = $('#ai');
   let glowX = innerWidth * .62, glowY = innerHeight * .38, glowTX = glowX, glowTY = glowY;
   let glowR = 88, glowG = 188, glowB = 235, glowTR = glowR, glowTG = glowG, glowTB = glowB;
   let glowRaf = 0;
   const mix = (a, b, t) => a + (b - a) * t;
+  /* Darker brand stops are lifted toward white so #00609e links stay AA on the cream canvas. */
+  const liftGlow = (r, g, b) => {
+    const luma = .2126 * r + .7152 * g + .0722 * b;
+    const lift = clamp((168 - luma) / 210, 0, .46);
+    return [r + (255 - r) * lift, g + (255 - g) * lift, b + (255 - b) * lift];
+  };
   const glowHue = () => {
-    if (!glowHost) return;
-    const r = glowHost.getBoundingClientRect();
-    const t = clamp((innerHeight * .35 - r.top) / Math.max(1, r.height), 0, 1);
+    if (!glowStart || !glowEnd) return;
+    const a = glowStart.getBoundingClientRect();
+    const b = glowEnd.getBoundingClientRect();
+    const t = clamp((innerHeight * .42 - a.top) / Math.max(1, b.bottom - a.top), 0, 1);
     const stops = [[88, 188, 235], [0, 96, 158], [31, 57, 109]];
     const scaled = t * (stops.length - 1);
     const i = Math.min(stops.length - 2, Math.floor(scaled));
     const f = scaled - i;
-    glowTR = mix(stops[i][0], stops[i + 1][0], f);
-    glowTG = mix(stops[i][1], stops[i + 1][1], f);
-    glowTB = mix(stops[i][2], stops[i + 1][2], f);
+    const lifted = liftGlow(
+      mix(stops[i][0], stops[i + 1][0], f),
+      mix(stops[i][1], stops[i + 1][1], f),
+      mix(stops[i][2], stops[i + 1][2], f)
+    );
+    glowTR = lifted[0]; glowTG = lifted[1]; glowTB = lifted[2];
   };
   const paintGlow = () => {
     glowRaf = 0;
     if (!glowOrb || RM) return;
-    glowX += (glowTX - glowX) * .08;
-    glowY += (glowTY - glowY) * .08;
-    glowR += (glowTR - glowR) * .06;
-    glowG += (glowTG - glowG) * .06;
-    glowB += (glowTB - glowB) * .06;
+    glowX += (glowTX - glowX) * .12;
+    glowY += (glowTY - glowY) * .12;
+    glowR += (glowTR - glowR) * .08;
+    glowG += (glowTG - glowG) * .08;
+    glowB += (glowTB - glowB) * .08;
     glowOrb.style.setProperty('--gx', glowX.toFixed(1) + 'px');
     glowOrb.style.setProperty('--gy', glowY.toFixed(1) + 'px');
     glowOrb.style.setProperty('--glow-rgb', `${glowR.toFixed(0)},${glowG.toFixed(0)},${glowB.toFixed(0)}`);
-    const settled = Math.abs(glowTX - glowX) < .3 && Math.abs(glowTY - glowY) < .3 && Math.abs(glowTR - glowR) < .4;
+    const settled = Math.abs(glowTX - glowX) < .3 && Math.abs(glowTY - glowY) < .3
+      && Math.abs(glowTR - glowR) < .4 && Math.abs(glowTG - glowG) < .4 && Math.abs(glowTB - glowB) < .4;
     if (!settled) glowRaf = requestAnimationFrame(paintGlow);
   };
   const kickGlow = () => { if (!glowRaf && glowOrb && !RM) glowRaf = requestAnimationFrame(paintGlow); };
