@@ -11,11 +11,11 @@
 Static site: plain HTML/CSS/JS with no build step. Fonts are self-hosted. Smooth scrolling is a vendored copy of Lenis (no build step, no CDN).
 
 ```
-index.html          single page (hero, demo, platform, AI map, security, meetings, contact)
+index.html          single page (hero, demo, platform, AI map, meetings, security, contact)
 css/tokens.css      design tokens (colour, type, spacing, radii, motion)
 css/site.css        components + layout
-css/infographics.css  platform stage, AI pyramid, meetings, trust, contact
-js/main.js          interactions (nav, fan hero, demo, platform loop, AI map, meetings, form, smooth scroll)
+css/infographics.css  P4 platform, A2 AI map, M2 meetings, S1 security and contact
+js/main.js          interactions (nav, fan hero, demo, P4 loop, A2 map, M2 ribbon, form, smooth scroll)
 js/vendor/lenis.min.js  Lenis 1.3.27 (MIT) inertia scroll
 css/lenis.css       Lenis rules so it does not fight native sticky or CSS smooth scroll
 assets/img          logo-mark.svg (vector redraw of the deck logo), favicon, boardroom.jpg (from deck p.8)
@@ -24,7 +24,7 @@ redesign/           alternate static redesign served at /redesign/
 BRAND.md            brand + component guidelines
 ```
 
-The root page keeps the hero and the interactive 15(c) demo, then a self-playing platform stage (Connect → Orchestrate → Understand → Evidence), six capabilities, contextual trust notes, and a collapsed capability drawer. The three-tier AI capability map, Security & Trust, typical board collaboration, and the contact form follow. Copy stays grounded in the pitch deck and `BRAND.md`. Demo figures are labelled illustrative.
+The root page keeps the hero and the interactive 15(c) demo, then four lookbook sections: P4 Chromatic Flow Matrix (self-playing Connect → Orchestrate → Understand → Evidence, six capabilities, trust notes, 18 expanders), A2 Architectural Color-Blocked Prism, M2 Dark Cadence Ribbon, and S1 Vault Navy trust band with the split contact form. Copy stays grounded in the pitch deck and `BRAND.md`. Demo figures are labelled illustrative.
 
 ## Hero headline
 

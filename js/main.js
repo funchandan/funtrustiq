@@ -451,261 +451,262 @@
     });
   }
 
-  /* ── Platform operating model: wrapped autoplay loop ── */
-  const pillCopy = {
-    workspaces: {
-      workspace: 'Committee work in one place',
-      access: 'Role-scoped meeting views',
-      audit: 'Approvals stay on record',
-      source: 'Agendas linked to materials'
-    },
-    package: {
-      workspace: 'Provider intake, one workspace',
-      access: 'Publish to intended roles',
-      audit: 'Published items stay recorded',
-      source: 'Each item traces to source'
-    },
-    oversight: {
-      workspace: 'Fund views in one environment',
-      access: 'Views follow the reviewer role',
-      audit: 'Reviews keep a considered record',
-      source: 'Fees trace to adviser files'
-    },
-    document: {
-      workspace: 'Reading stays in workspace',
-      access: 'Assistant per board member',
-      audit: 'Summaries stay with the review',
-      source: 'Notes point to the passage'
-    },
-    exceptions: {
-      workspace: 'Findings stay in one space',
-      access: 'Owners follow assigned role',
-      audit: 'Actions and evidence together',
-      source: 'Findings stay source-linked'
-    },
-    insights: {
-      workspace: 'Briefings stay governed',
-      access: 'Dashboards match the reader',
-      audit: 'Reports support the record',
-      source: 'Briefings cite source documents'
-    }
-  };
-  const stagePrimary = { connect: 'package', orchestrate: 'oversight', understand: 'document', evidence: 'exceptions' };
-  const stageCaps = {
-    connect: ['package', 'workspaces'],
-    orchestrate: ['oversight', 'package', 'workspaces'],
-    understand: ['document', 'insights'],
-    evidence: ['exceptions', 'insights']
-  };
-  const op = $('[data-opmodel]');
-  if (op) {
-    const stages = $$('[data-stage]', op);
-    const caps = $$('[data-cap]', op);
-    const pills = $$('[data-pill]', op);
-    const fill = $('[data-stage-fill]', op);
-    const trustbar = $('[data-op-pills]', op);
-    const drawer = $('[data-drawer]', op);
-    const order = ['connect', 'orchestrate', 'understand', 'evidence'];
-    let stage = 'connect', cap = 'package', lastCap = '', paused = false, inView = false, timer = 0, resumeT = 0, swapT = 0;
-    const closeDrawer = () => {
-      if (!drawer) return;
-      $$('.drawer__acc', drawer).forEach(acc => {
-        acc.classList.remove('is-open');
-        const btn = $('.drawer__btn', acc), body = $('.drawer__body', acc);
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-        if (body) body.hidden = true;
-      });
+  /* ── P4 Chromatic Flow Matrix ── */
+  const P4_COLOR = ['#38BDF8', '#FBBF24', '#A78BFA', '#34D399'];
+  const P4_STAGES = [
+    { caps: [1, 3] },
+    { caps: [0, 1, 2] },
+    { caps: [3, 5] },
+    { caps: [4, 5] }
+  ];
+  const P4_CAPS = [
+    { name: 'Board & Committee Workspaces', short: 'Workspaces', line: 'Meetings, agendas, actions, approvals.',
+      trust: ['Committee workspaces stay separate', 'Directors see their own sittings', 'Approvals recorded per sitting', 'Actions tied to their agenda item'],
+      exp: [['Meeting and agenda control', 'Agendas, actions, and approvals stay with the sitting they belong to.'], ['Committee workspaces', 'Each committee keeps its materials, actions, and approvals in its own workspace.'], ['Actions that carry forward', 'Open items remain on the workspace and carry to the next sitting.']] },
+    { name: 'Board Package Automation', short: 'Board Package', line: 'Collect, validate, publish meeting materials.',
+      trust: ['Provider intake, one workspace', 'Publish to intended roles', 'Published items stay recorded', 'Each item traces to source'],
+      exp: [['Intake from every partner', 'Adviser, CCO, administrator, custodian, counsel, and auditor files enter one intake.'], ['Completeness before publish', 'Materials are validated before publish, so gaps surface before the meeting.'], ['What changed this period', 'New or revised materials are marked as they enter the package.']] },
+    { name: 'Fund & Adviser Oversight', short: 'Fund & Adviser', line: 'Fund, adviser, and provider views.',
+      trust: ['One view per fund and adviser', 'Scoped to each party’s role', 'Oversight views stay logged', 'Figures trace to submitted files'],
+      exp: [['Fund, adviser, provider views', 'Fund-level, adviser-level, and service-provider views replace one undifferentiated binder.'], ['15(c) contract and fee context', 'Fees, expenses, and peer comparison sit beside the adviser response.'], ['One request across partners', 'Legal, Compliance, Custodian, and Distribution share one aligned board-report request.']] },
+    { name: 'Document Intelligence', short: 'Documents', line: 'Search, summarize, compare, trace sources.',
+      trust: ['Source files held in the workspace', 'Trustee notes stay with the trustee', 'AI readings await human validation', 'Summaries cite passage and version'],
+      exp: [['A reading assistant per trustee', 'Each trustee can summarize, question, and annotate the book; the trustee still decides.'], ['Compare periods and versions', 'Period, version, and response comparison surfaces change before the meeting.'], ['Redlines against board rules', 'The assistant redlines against the board’s rules; a person validates before briefing.']] },
+    { name: 'Exception & Action Management', short: 'Exceptions', line: 'Assign owners, escalate, evidence resolution.',
+      trust: ['Exceptions held with the record', 'Owners assigned within their role', 'Escalation and closure recorded', 'Resolution linked to source passage'],
+      exp: [['Issues before the meeting', 'Changes and exceptions surface as materials arrive, in the pre-read.'], ['Owners and escalation', 'Findings get an owner, an escalation path, and a follow-up on the agenda.'], ['Source-linked resolution', 'Closure evidence stays linked to the source passage and the board record.']] },
+    { name: 'Governance Insights & Reporting', short: 'Insights', line: 'Role-based dashboards and briefings.',
+      trust: ['Reports drawn from one record', 'Dashboards follow each role', 'Report cycles stay exportable', 'Briefings point back to deltas'],
+      exp: [['Board-ready briefings', 'Briefings assemble the pre-read around deltas, trends, and exceptions.'], ['Dashboards that follow role', 'Trustees, officers, and advisers see the oversight picture their role requires.'], ['Recurring reports, continuous cycle', 'CCO, legal, and committee reports stay on a continuous, exportable cycle.']] }
+  ];
+  const p4 = $('[data-p4]');
+  if (p4) {
+    const stages = $$('[data-p4-stage]', p4);
+    const caps = $$('[data-p4-cap]', p4);
+    const pills = $$('[data-p4-pill]', p4);
+    const wires = $('[data-p4-wires]', p4);
+    const drawers = $('[data-p4-drawers]', p4);
+    const eye = $('[data-p4-eye]', p4);
+    const nameEl = $('[data-p4-name]', p4);
+    const lineEl = $('[data-p4-line]', p4);
+    const trustCopy = $$('[data-p4-trust-copy]', p4);
+    const STEP = 3000;
+    let stage = 0, pick = null, open = 0, paused = false, inView = false, timer = 0;
+    const capIdx = () => pick !== null ? pick : P4_STAGES[stage].caps[0];
+    const drawWires = () => {
+      if (!wires) return;
+      const box = p4.querySelector('.p4__flow').getBoundingClientRect();
+      const w = Math.max(1, box.width), h = Math.max(1, wires.clientHeight || 90);
+      wires.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      const st = stages[stage].getBoundingClientRect();
+      const x1 = st.left + st.width / 2 - box.left;
+      const col = P4_COLOR[stage];
+      const linked = P4_STAGES[stage].caps;
+      wires.innerHTML = caps.map((cap, j) => {
+        const r = cap.getBoundingClientRect();
+        const x2 = r.left + r.width / 2 - box.left;
+        const on = linked.includes(j);
+        return '<path d="M' + x1.toFixed(1) + ' 2 C' + x1.toFixed(1) + ' ' + (h * .48).toFixed(1) + ', ' + x2.toFixed(1) + ' ' + (h * .42).toFixed(1) + ', ' + x2.toFixed(1) + ' ' + (h - 2).toFixed(1) + '" fill="none" stroke="' + (on ? col : 'rgba(148,163,184,0.12)') + '" stroke-width="' + (on ? 2 : 1) + '"/>';
+      }).join('') + stages.slice(0, 3).map((_, i) => {
+        const a = stages[i].getBoundingClientRect(), b = stages[i + 1].getBoundingClientRect();
+        if (Math.abs(a.top - b.top) > 8) return '';
+        const y = 0;
+        return '<path d="M' + (a.right - box.left + 2).toFixed(1) + ' ' + y + ' H' + (b.left - box.left - 2).toFixed(1) + '" stroke="rgba(148,163,184,0.35)" stroke-width="1.5"/>';
+      }).join('');
     };
-    const showDrawer = id => {
-      if (!drawer) return;
-      $$('[data-drawer-panel]', drawer).forEach(panel => {
-        panel.hidden = panel.dataset.drawerPanel !== id;
-      });
-      closeDrawer();
+    const renderDrawers = () => {
+      if (!drawers) return;
+      const cap = P4_CAPS[capIdx()];
+      drawers.innerHTML = cap.exp.map((item, k) => {
+        const isOpen = open === k;
+        return '<div class="p4__acc' + (isOpen ? ' is-open' : '') + '"><button type="button" class="p4__accbtn" aria-expanded="' + (isOpen ? 'true' : 'false') + '" data-p4-exp="' + k + '"><span class="p4__pm">' + (isOpen ? '–' : '+') + '</span><span>' + item[0] + '</span></button>' + (isOpen ? '<div class="p4__accbody">' + item[1] + '</div>' : '') + '</div>';
+      }).join('');
     };
-    const paintNotes = () => {
-      const copy = pillCopy[cap] || pillCopy.package;
-      pills.forEach(li => {
-        const el = $('[data-pill-copy]', li);
-        if (el) el.textContent = copy[li.dataset.pill] || '';
-      });
-    };
-    const paint = (animateNotes) => {
-      op.dataset.activeStage = stage;
-      op.classList.toggle('is-paused', paused || RM);
-      stages.forEach(btn => {
-        const on = btn.dataset.stage === stage;
+    const paint = () => {
+      const col = P4_COLOR[stage];
+      const idx = capIdx();
+      const cap = P4_CAPS[idx];
+      const linked = P4_STAGES[stage].caps;
+      p4.style.setProperty('--p4', col);
+      p4.classList.toggle('is-playing', !paused && !RM && inView);
+      p4.classList.toggle('is-paused', paused || RM);
+      if (eye) eye.style.color = col;
+      stages.forEach((btn, i) => {
+        const on = i === stage;
         btn.classList.toggle('is-on', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      if (fill) fill.style.width = (((order.indexOf(stage) + 1) / order.length) * 100) + '%';
-      const related = stageCaps[stage] || [];
-      caps.forEach(btn => {
-        const linked = related.includes(btn.dataset.cap);
-        btn.classList.toggle('is-linked', linked);
-        btn.classList.toggle('is-on', btn.dataset.cap === cap);
+      caps.forEach((btn, i) => {
+        btn.classList.toggle('is-linked', linked.includes(i));
+        btn.classList.toggle('is-on', i === idx);
       });
-      if (cap !== lastCap) { showDrawer(cap); lastCap = cap; }
-      if (animateNotes && trustbar && !RM) {
-        trustbar.classList.add('is-swap');
-        clearTimeout(swapT);
-        swapT = setTimeout(() => { paintNotes(); trustbar.classList.remove('is-swap'); }, 180);
-      } else paintNotes();
-    };
-    const setStage = (next, nextCap) => {
-      const changed = cap !== (nextCap || stagePrimary[next]);
-      stage = next;
-      cap = nextCap || stagePrimary[stage];
-      paint(changed);
+      pills.forEach((btn, i) => btn.classList.toggle('is-on', i === idx));
+      if (nameEl) nameEl.textContent = cap.name;
+      if (lineEl) lineEl.textContent = cap.line;
+      trustCopy.forEach((el, i) => { el.textContent = cap.trust[i]; });
+      renderDrawers();
+      drawWires();
     };
     const stop = () => { clearTimeout(timer); timer = 0; };
     const arm = () => {
       stop();
       if (RM || paused || !inView || d.hidden) return;
       timer = setTimeout(() => {
-        const i = order.indexOf(stage);
-        setStage(order[(i + 1) % order.length]);
+        stage = (stage + 1) % 4;
+        if (pick === null) open = 0;
+        paint();
         arm();
-      }, 3800);
+      }, STEP);
     };
-    const pause = () => { paused = true; stop(); paint(false); };
-    const resumeSoon = () => {
-      clearTimeout(resumeT);
-      resumeT = setTimeout(() => { paused = false; paint(false); arm(); }, 700);
-    };
-    stages.forEach(btn => {
-      const inspect = () => { pause(); setStage(btn.dataset.stage); };
-      btn.addEventListener('mouseenter', inspect);
-      btn.addEventListener('focus', inspect);
-      btn.addEventListener('click', inspect);
+    const inspect = () => { paused = true; stop(); paint(); };
+    const setStage = i => { stage = i; pick = null; open = 0; inspect(); };
+    const setCap = i => { pick = i; open = 0; inspect(); };
+    stages.forEach((btn, i) => {
+      btn.addEventListener('mouseenter', () => setStage(i));
+      btn.addEventListener('focus', () => setStage(i));
+      btn.addEventListener('click', () => setStage(i));
     });
-    caps.forEach(btn => {
-      const inspect = () => {
-        pause();
-        const relatedStage = (btn.dataset.stages || '').split(/\s+/).find(Boolean) || stage;
-        setStage(relatedStage, btn.dataset.cap);
-      };
-      btn.addEventListener('mouseenter', inspect);
-      btn.addEventListener('focus', inspect);
-      btn.addEventListener('click', inspect);
+    caps.forEach((btn, i) => {
+      btn.addEventListener('mouseenter', () => setCap(i));
+      btn.addEventListener('focus', () => setCap(i));
+      btn.addEventListener('click', () => setCap(i));
     });
-    if (drawer) {
-      $$('.drawer__acc', drawer).forEach(acc => {
-        const btn = $('.drawer__btn', acc);
-        const body = $('.drawer__body', acc);
-        if (!btn || !body) return;
-        btn.addEventListener('click', () => {
-          pause();
-          const open = btn.getAttribute('aria-expanded') !== 'true';
-          closeDrawer();
-          if (!open) return;
-          btn.setAttribute('aria-expanded', 'true');
-          acc.classList.add('is-open');
-          body.hidden = false;
-        });
-      });
-    }
-    op.addEventListener('mouseleave', resumeSoon);
-    op.addEventListener('focusout', e => { if (!op.contains(e.relatedTarget)) resumeSoon(); });
-    paint(false);
+    pills.forEach((btn, i) => btn.addEventListener('click', () => setCap(i)));
+    if (drawers) drawers.addEventListener('click', e => {
+      const btn = e.target.closest('[data-p4-exp]');
+      if (!btn) return;
+      inspect();
+      const k = Number(btn.getAttribute('data-p4-exp'));
+      open = open === k ? null : k;
+      renderDrawers();
+    });
+    p4.addEventListener('mouseenter', inspect);
+    p4.addEventListener('mouseleave', () => { paused = false; paint(); arm(); });
+    p4.addEventListener('focusin', inspect);
+    p4.addEventListener('focusout', e => { if (!p4.contains(e.relatedTarget)) { paused = false; paint(); arm(); } });
+    paint();
     new IntersectionObserver(([e]) => {
       inView = e.isIntersecting;
+      paint();
       if (inView) arm(); else stop();
-    }, { threshold: .22 }).observe(op);
+    }, { threshold: .22 }).observe(p4);
     d.addEventListener('visibilitychange', () => { if (d.hidden) stop(); else if (inView) arm(); });
+    addEventListener('resize', drawWires);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(drawWires);
   }
 
-  /* ── AI map progressive disclosure ── */
-  const pyramid = $('[data-pyramid]');
-  if (pyramid) {
-    const tip = $('[data-ai-tip]', pyramid);
-    const nodes = $$('[data-ai-node]', pyramid);
-    const tEl = $('[data-ai-tip-title]', pyramid);
-    const cEl = $('[data-ai-tip-copy]', pyramid);
-    const link = $('[data-ai-tip-link]', pyramid);
-    let pinned = null;
-    const decode = s => (s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
-    const place = () => {};
-    const show = node => {
-      if (!tip) return;
-      nodes.forEach(n => n.classList.toggle('is-on', n === node));
-      if (tEl) tEl.textContent = decode(node.dataset.aiTitle);
-      if (cEl) cEl.textContent = decode(node.dataset.aiCopy);
-      if (link) {
-        const href = node.dataset.aiHref;
-        link.hidden = !href;
-        if (href) { link.href = href; link.textContent = decode(node.dataset.aiLink) || 'See the demo'; }
-      }
-      tip.hidden = false;
-      place(node);
+  /* ── A2 Architectural Color-Blocked Prism ── */
+  const A2_NODES = {
+    o1: { tier: 'outcome', k: 'Outcome layer', name: 'Faster pre-read', line: 'Briefings assemble around deltas, trends, and exceptions.', color: '#B7791F' },
+    o2: { tier: 'outcome', k: 'Outcome layer', name: 'Clearer exceptions', line: 'Changes surface as materials arrive, before the meeting.', color: '#B7791F' },
+    o3: { tier: 'outcome', k: 'Outcome layer', name: 'Better questions', line: 'Drafted trustee questions sit beside the source passage.', color: '#B7791F' },
+    o4: { tier: 'outcome', k: 'Outcome layer', name: 'Defensible oversight', line: 'Source-linked decisions, actions, and audit-ready records.', color: '#B7791F' },
+    c1: { tier: 'committee', k: 'Committee layer', name: 'Board of Trustees', line: 'Board-book briefing · Fund/adviser scan · Annual compliance review', color: '#1D5E9E' },
+    c2: { tier: 'committee', k: 'Committee layer', name: 'Contract Committee · 15(c)', line: '15(c) response review · FUSE analysis · Expense and peer comparison', color: '#1D5E9E', href: '#demo' },
+    c3: { tier: 'committee', k: 'Committee layer', name: 'Regulatory Oversight', line: 'CCO report review · Liquidity and derivatives monitoring · Code-of-ethics scans', color: '#1D5E9E' },
+    c4: { tier: 'committee', k: 'Committee layer', name: 'Audit Committee', line: 'Semiannual report · Auditor presentation · Financial-statement issue detection', color: '#1D5E9E' },
+    c5: { tier: 'committee', k: 'Committee layer', name: 'Nominating & Governance', line: 'Meeting summary · Section callouts · Board effectiveness tracking', color: '#1D5E9E' },
+    f1: { tier: 'foundation', k: 'Foundation layer', name: 'Secure Document Intake', line: 'Ingest, classify, index, and retain source materials.', color: '#0B1221' },
+    f2: { tier: 'foundation', k: 'Foundation layer', name: 'Reading & Briefing Assistant', line: 'Summaries, Q&A, annotations, and meeting briefs.', color: '#0B1221' },
+    f3: { tier: 'foundation', k: 'Foundation layer', name: 'Change & Delta Detection', line: 'Compare periods, versions, responses, and exceptions.', color: '#0B1221' },
+    f4: { tier: 'foundation', k: 'Foundation layer', name: 'Evidence & Audit Trail', line: 'Source-linked outputs, approvals, actions, and records.', color: '#0B1221' },
+    f5: { tier: 'foundation', k: 'Foundation layer', name: 'Governance Copilot', line: 'Role-aware assistance for trustees, officers, and advisers.', color: '#0B1221' }
+  };
+  const a2 = $('[data-a2]');
+  if (a2) {
+    const nodes = $$('[data-a2-node]', a2);
+    const legend = $$('[data-a2-tier]', a2);
+    const kEl = $('[data-a2-k]', a2);
+    const nEl = $('[data-a2-name]', a2);
+    const lEl = $('[data-a2-line]', a2);
+    const bar = $('[data-a2-bar]', a2);
+    const demo = $('[data-a2-demo]', a2);
+    const show = id => {
+      const node = A2_NODES[id];
+      if (!node) return;
+      nodes.forEach(btn => btn.classList.toggle('is-on', btn.dataset.a2Node === id));
+      legend.forEach(li => li.classList.toggle('is-on', li.dataset.a2Tier === node.tier));
+      if (kEl) { kEl.textContent = node.k; kEl.style.color = node.color; }
+      if (nEl) nEl.textContent = node.name;
+      if (lEl) lEl.textContent = node.line;
+      if (bar) bar.style.background = node.color;
+      if (demo) demo.hidden = !node.href;
     };
-    const hide = () => {
-      if (pinned) return;
-      if (tip) tip.hidden = true;
-      nodes.forEach(n => n.classList.remove('is-on'));
-    };
-    nodes.forEach(node => {
-      node.addEventListener('mouseenter', () => { if (!pinned) show(node); });
-      node.addEventListener('focus', () => show(node));
-      node.addEventListener('click', e => {
-        e.preventDefault();
-        pinned = pinned === node ? null : node;
-        if (pinned) show(node); else hide();
-      });
+    nodes.forEach(btn => {
+      const id = btn.dataset.a2Node;
+      btn.addEventListener('mouseenter', () => show(id));
+      btn.addEventListener('focus', () => show(id));
+      btn.addEventListener('click', () => show(id));
     });
-    pyramid.addEventListener('mouseleave', hide);
-    pyramid.addEventListener('focusout', e => { if (!pyramid.contains(e.relatedTarget) && !pinned) hide(); });
-    addEventListener('resize', () => { const on = nodes.find(n => n.classList.contains('is-on')); if (on) place(on); });
-    d.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; hide(); } });
+    show('c2');
   }
 
-  /* ── Meetings KPI pop-ups ── */
-  const meetPop = $('[data-meet-pop]');
-  if (meetPop) {
-    const items = $$('[data-meet]');
-    let pinned = null;
-    const place = item => {
-      const r = item.getBoundingClientRect();
-      const pw = meetPop.offsetWidth, ph = meetPop.offsetHeight;
-      let left = r.right + 12;
-      let top = r.top;
-      if (left + pw > innerWidth - 12) {
-        left = r.left;
-        top = r.bottom + 8;
-        if (top + ph > innerHeight - 12) top = r.top - ph - 8;
-      }
-      if (left + pw > innerWidth - 12) left = innerWidth - pw - 12;
-      if (left < 12) left = 12;
-      if (top + ph > innerHeight - 12) top = innerHeight - ph - 12;
-      if (top < 12) top = 12;
-      meetPop.style.left = left + 'px';
-      meetPop.style.top = top + 'px';
-    };
-    const show = item => {
-      $('[data-meet-problem]', meetPop).textContent = item.dataset.problem || '';
-      $('[data-meet-kpi]', meetPop).textContent = item.dataset.kpi || '';
-      items.forEach(n => n.classList.toggle('is-on', n === item));
-      meetPop.hidden = false;
-      place(item);
-    };
-    const hide = () => {
-      if (pinned) return;
-      meetPop.hidden = true;
-      items.forEach(n => n.classList.remove('is-on'));
-    };
-    items.forEach(item => {
-      item.addEventListener('mouseenter', () => { if (!pinned) show(item); });
-      item.addEventListener('focus', () => show(item));
-      item.addEventListener('click', () => {
-        pinned = pinned === item ? null : item;
-        if (pinned) show(item); else { meetPop.hidden = true; items.forEach(n => n.classList.remove('is-on')); }
+  /* ── M2 Dark Cadence Ribbon ── */
+  const M2_GROUPS = ['Board', 'Committees', 'Reports'];
+  const M2_COLOR = ['#38BDF8', '#FBBF24', '#A78BFA'];
+  const M2_MEETS = [
+    { group: 0, name: 'Board Meeting', problem: 'Static books hide what changed.', kpi: 'Board-book prep cycle time', shape: 'circle' },
+    { group: 0, name: 'Board Meeting (Special)', problem: 'Special sittings still need a complete book.', kpi: 'Trustee pre-read turnaround', shape: 'ring' },
+    { group: 1, name: 'Executive Committee', problem: 'Urgent items still need owner and record.', kpi: 'Exception-to-closure time', shape: 'triangle' },
+    { group: 1, name: 'Compensation Committee', problem: 'Compensation files arrive from several parties.', kpi: 'Compensation-pack assembly time', shape: 'triangle' },
+    { group: 1, name: 'Contract Committee', problem: 'Static 15(c) responses hide period changes.', kpi: '15(c) delta review time', shape: 'triangle' },
+    { group: 1, name: 'Nominating & Governance', problem: 'Governance notes scatter across minutes.', kpi: 'Governance-record close time', shape: 'triangle' },
+    { group: 1, name: 'Regulatory Oversight', problem: 'CCO materials arrive after compilation.', kpi: 'CCO-report pre-read time', shape: 'diamond' },
+    { group: 1, name: 'Risk & Compliance', problem: 'Findings stall without owner and evidence.', kpi: 'Exception-to-closure time', shape: 'diamond' },
+    { group: 1, name: 'Valuation Committee', problem: 'Pricing judgments need a source trail.', kpi: 'Valuation-pack assembly time', shape: 'diamond' },
+    { group: 1, name: 'Audit Committee', problem: 'Statements hide unflagged issues.', kpi: 'Audit-cycle close time', shape: 'diamond' },
+    { group: 2, name: 'CCO / CFO / COO Report', problem: 'Officer memos disconnect from actions.', kpi: 'Officer-report pre-read time', shape: 'square' },
+    { group: 2, name: 'Legal Regulatory Report', problem: 'Legal memos disconnect from board questions.', kpi: 'Legal-memo briefing time', shape: 'square' }
+  ];
+  const shapeSvg = kind => {
+    if (kind === 'circle') return '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="currentColor"/></svg>';
+    if (kind === 'ring') return '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+    if (kind === 'triangle') return '<svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,2.5 18,17 2,17" fill="currentColor"/></svg>';
+    if (kind === 'diamond') return '<svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1.8 18.2,10 10,18.2 1.8,10" fill="currentColor"/></svg>';
+    return '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.2" y="3.2" width="13.6" height="13.6" rx="2" fill="currentColor"/></svg>';
+  };
+  const m2 = $('[data-m2]');
+  if (m2) {
+    const tabs = $$('[data-m2-group]', m2);
+    const chips = $$('[data-m2-meet]', m2);
+    let group = 1, sel = 4;
+    const paint = () => {
+      const meet = M2_MEETS[sel];
+      const col = M2_COLOR[meet.group];
+      m2.style.setProperty('--m2c', col);
+      tabs.forEach((tab, i) => {
+        const on = i === group;
+        tab.classList.toggle('is-on', on);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+      chips.forEach((chip, i) => {
+        chip.classList.toggle('is-in', Number(chip.dataset.group) === group);
+        chip.classList.toggle('is-on', i === sel);
+      });
+      const name = $('[data-m2-name]', m2);
+      const problem = $('[data-m2-problem]', m2);
+      const kpi = $('[data-m2-kpi]', m2);
+      const glabel = $('[data-m2-glabel]', m2);
+      const shape = $('[data-m2-shape]', m2);
+      if (name) name.textContent = meet.name;
+      if (problem) problem.textContent = meet.problem;
+      if (kpi) kpi.textContent = meet.kpi;
+      if (glabel) glabel.textContent = M2_GROUPS[meet.group];
+      if (shape) { shape.style.color = col; shape.innerHTML = shapeSvg(meet.shape); }
+    };
+    const pick = i => { sel = i; group = M2_MEETS[i].group; paint(); };
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      group = Number(tab.dataset.m2Group);
+      const first = M2_MEETS.findIndex(x => x.group === group);
+      sel = first;
+      paint();
+    }));
+    chips.forEach((chip, i) => {
+      chip.addEventListener('mouseenter', () => pick(i));
+      chip.addEventListener('focus', () => pick(i));
+      chip.addEventListener('click', () => pick(i));
     });
-    const tax = $('.meet-tax');
-    if (tax) tax.addEventListener('mouseleave', hide);
-    addEventListener('scroll', () => { const on = items.find(n => n.classList.contains('is-on')); if (on && !meetPop.hidden) place(on); }, { passive: true });
-    addEventListener('resize', () => { const on = items.find(n => n.classList.contains('is-on')); if (on && !meetPop.hidden) place(on); });
-    d.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; meetPop.hidden = true; items.forEach(n => n.classList.remove('is-on')); } });
+    paint();
   }
 
   /* ── Contact form: validate, then POST to data-form-endpoint. ── */

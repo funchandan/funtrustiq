@@ -12,7 +12,7 @@
 <script>document.documentElement.classList.replace("no-js","js")</script>
 <link rel="stylesheet" href="css/tokens.css?v=20">
 <link rel="stylesheet" href="css/site.css?v=23">
-<link rel="stylesheet" href="css/infographics.css?v=8">
+<link rel="stylesheet" href="css/infographics.css?v=9">
 <link rel="stylesheet" href="css/lenis.css">
 </head>
 <body>
@@ -339,399 +339,242 @@
   <p class="wrap demo__cap">Illustrative Sample Trust — not a live board. AI prepares, compares, flags, and documents. Trustees retain independent judgment and final decision authority.</p>
 </section>
 
-<!-- ───────────── PLATFORM ───────────── -->
-<section class="modules" id="modules" aria-labelledby="mo-h">
-  <div class="wrap band__head">
-    <p class="eyebrow reveal">The platform</p>
-    <h2 id="mo-h" class="h2 reveal">One platform for fund boards</h2>
-    <p class="body reveal">Designed for 1940 Act governance.</p>
-  </div>
+<!-- ───────────── PLATFORM · P4 Chromatic Flow Matrix ───────────── -->
+<section class="p4" id="modules" aria-labelledby="mo-h" data-p4>
+  <div class="wrap p4__wrap">
+    <header class="p4__head">
+      <div>
+        <p class="p4__eye" data-p4-eye>The platform</p>
+        <h2 id="mo-h" class="p4__title">One platform for fund boards</h2>
+      </div>
+      <p class="p4__aside">Designed for 1940 Act governance.</p>
+    </header>
 
-  <div class="wrap">
-    <div class="stage reveal" data-opmodel>
-      <ol class="stage__rail" data-op-stages>
-        <li>
-          <button type="button" class="stage__step is-on" data-stage="connect" aria-pressed="true">
-            <span class="stage__n">01</span>
-            <span class="stage__name">Connect</span>
-            <span class="stage__tag">One governed workspace</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="stage__step" data-stage="orchestrate" aria-pressed="false">
-            <span class="stage__n">02</span>
-            <span class="stage__name">Orchestrate</span>
-            <span class="stage__tag">Aligned partner submissions</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="stage__step" data-stage="understand" aria-pressed="false">
-            <span class="stage__n">03</span>
-            <span class="stage__name">Understand</span>
-            <span class="stage__tag">AI reading assistant</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="stage__step" data-stage="evidence" aria-pressed="false">
-            <span class="stage__n">04</span>
-            <span class="stage__name">Evidence</span>
-            <span class="stage__tag">Source-linked board records</span>
-          </button>
-        </li>
-      </ol>
-      <div class="stage__progress" aria-hidden="true"><span data-stage-fill></span></div>
-
-      <div class="caps" data-op-caps>
-        <button type="button" class="cap is-linked" data-cap="workspaces" data-stages="connect orchestrate">
-          <span class="cap__mark cap__mark--circle" aria-hidden="true"></span>
-          <span class="cap__title">Board &amp; Committee Workspaces</span>
-          <span class="cap__line">Meetings, agendas, actions, approvals.</span>
+    <p class="p4__k">How the platform operates</p>
+    <div class="p4__flow">
+      <div class="p4__stages" role="tablist" aria-label="Connect, Orchestrate, Understand, Evidence">
+        <button type="button" class="p4__stage is-on" data-p4-stage="0" role="tab" aria-selected="true">
+          <span class="p4__sn">01</span><span class="p4__sname">Connect</span>
+          <span class="p4__prog" aria-hidden="true"><i data-p4-prog></i></span>
         </button>
-        <button type="button" class="cap is-linked is-on" data-cap="package" data-stages="connect orchestrate">
-          <span class="cap__mark cap__mark--tri" aria-hidden="true"></span>
-          <span class="cap__title">Board Package Automation</span>
-          <span class="cap__line">Collect, validate, publish meeting materials.</span>
+        <button type="button" class="p4__stage" data-p4-stage="1" role="tab" aria-selected="false">
+          <span class="p4__sn">02</span><span class="p4__sname">Orchestrate</span>
+          <span class="p4__prog" aria-hidden="true"><i></i></span>
         </button>
-        <button type="button" class="cap" data-cap="oversight" data-stages="orchestrate">
-          <span class="cap__mark cap__mark--dia" aria-hidden="true"></span>
-          <span class="cap__title">Fund &amp; Adviser Oversight</span>
-          <span class="cap__line">Fund, adviser, and provider views.</span>
+        <button type="button" class="p4__stage" data-p4-stage="2" role="tab" aria-selected="false">
+          <span class="p4__sn">03</span><span class="p4__sname">Understand</span>
+          <span class="p4__prog" aria-hidden="true"><i></i></span>
         </button>
-        <button type="button" class="cap" data-cap="document" data-stages="understand">
-          <span class="cap__mark cap__mark--circle" aria-hidden="true"></span>
-          <span class="cap__title">Document Intelligence</span>
-          <span class="cap__line">Search, summarize, compare, trace sources.</span>
-        </button>
-        <button type="button" class="cap" data-cap="exceptions" data-stages="evidence">
-          <span class="cap__mark cap__mark--tri" aria-hidden="true"></span>
-          <span class="cap__title">Exception &amp; Action Management</span>
-          <span class="cap__line">Assign owners, escalate, evidence resolution.</span>
-        </button>
-        <button type="button" class="cap" data-cap="insights" data-stages="understand evidence">
-          <span class="cap__mark cap__mark--dia" aria-hidden="true"></span>
-          <span class="cap__title">Governance Insights &amp; Reporting</span>
-          <span class="cap__line">Role-based dashboards and briefings.</span>
+        <button type="button" class="p4__stage" data-p4-stage="3" role="tab" aria-selected="false">
+          <span class="p4__sn">04</span><span class="p4__sname">Evidence</span>
+          <span class="p4__prog" aria-hidden="true"><i></i></span>
         </button>
       </div>
-
-      <div class="trustbar" data-op-pills>
-        <div class="trustbar__item" data-pill="workspace">
-          <span class="trustbar__k">Secure Workspace</span>
-          <span class="trustbar__note" data-pill-copy>Provider intake, one workspace</span>
-        </div>
-        <div class="trustbar__item" data-pill="access">
-          <span class="trustbar__k">Role-Based Access</span>
-          <span class="trustbar__note" data-pill-copy>Publish to intended roles</span>
-        </div>
-        <div class="trustbar__item" data-pill="audit">
-          <span class="trustbar__k">Audit Trail</span>
-          <span class="trustbar__note" data-pill-copy>Published items stay recorded</span>
-        </div>
-        <div class="trustbar__item" data-pill="source">
-          <span class="trustbar__k">Source Traceability</span>
-          <span class="trustbar__note" data-pill-copy>Each item traces to source</span>
-        </div>
+      <svg class="p4__wires" data-p4-wires aria-hidden="true" focusable="false"></svg>
+      <div class="p4__matrix" role="list">
+        <button type="button" class="p4__cap" data-p4-cap="0" role="listitem">
+          <i class="p4__dot" aria-hidden="true"></i>
+          <span class="p4__cshort">Workspaces</span>
+          <span class="p4__cnum">Capability 01</span>
+        </button>
+        <button type="button" class="p4__cap is-linked is-on" data-p4-cap="1" role="listitem">
+          <i class="p4__dot" aria-hidden="true"></i>
+          <span class="p4__cshort">Board Package</span>
+          <span class="p4__cnum">Capability 02</span>
+        </button>
+        <button type="button" class="p4__cap" data-p4-cap="2" role="listitem">
+          <i class="p4__dot" aria-hidden="true"></i>
+          <span class="p4__cshort">Fund &amp; Adviser</span>
+          <span class="p4__cnum">Capability 03</span>
+        </button>
+        <button type="button" class="p4__cap is-linked" data-p4-cap="3" role="listitem">
+          <i class="p4__dot" aria-hidden="true"></i>
+          <span class="p4__cshort">Documents</span>
+          <span class="p4__cnum">Capability 04</span>
+        </button>
+        <button type="button" class="p4__cap" data-p4-cap="4" role="listitem">
+          <i class="p4__dot" aria-hidden="true"></i>
+          <span class="p4__cshort">Exceptions</span>
+          <span class="p4__cnum">Capability 05</span>
+        </button>
+        <button type="button" class="p4__cap" data-p4-cap="5" role="listitem">
+          <i class="p4__dot" aria-hidden="true"></i>
+          <span class="p4__cshort">Insights</span>
+          <span class="p4__cnum">Capability 06</span>
+        </button>
       </div>
+    </div>
 
-      <div class="drawer" data-drawer>
-        <div class="drawer__panel" data-drawer-panel="workspaces" hidden>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-1a"><span>Meeting and agenda control</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-1a" hidden><p>Agendas, actions, and approvals stay with the sitting they belong to.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-1b"><span>Committee workspaces</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-1b" hidden><p>Each committee keeps its materials, actions, and approvals in its own workspace.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-1c"><span>Actions that carry forward</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-1c" hidden><p>Open items remain on the workspace and carry to the next sitting.</p></div>
-          </div>
+    <div class="p4__trust" data-p4-trust>
+      <span class="p4__tpill"><svg class="p4__glyph" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="currentColor"/></svg><b>Secure Workspace</b><em data-p4-trust-copy>Provider intake, one workspace</em></span>
+      <span class="p4__tpill"><svg class="p4__glyph" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,2.5 18,17 2,17" fill="currentColor"/></svg><b>Role-Based Access</b><em data-p4-trust-copy>Publish to intended roles</em></span>
+      <span class="p4__tpill"><svg class="p4__glyph" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1.8 18.2,10 10,18.2 1.8,10" fill="currentColor"/></svg><b>Audit Trail</b><em data-p4-trust-copy>Published items stay recorded</em></span>
+      <span class="p4__tpill"><svg class="p4__glyph" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1.8 17.2,6 17.2,14 10,18.2 2.8,14 2.8,6" fill="currentColor"/></svg><b>Source Traceability</b><em data-p4-trust-copy>Each item traces to source</em></span>
+    </div>
+
+    <div class="p4__explore">
+      <div class="p4__exhead">
+        <div>
+          <p class="p4__k">Explore six capabilities</p>
+          <p class="p4__exname" data-p4-name>Board Package Automation</p>
         </div>
-        <div class="drawer__panel" data-drawer-panel="package">
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-2a"><span>Intake from every partner</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-2a" hidden><p>Adviser, CCO, administrator, custodian, counsel, and auditor files enter one intake.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-2b"><span>Completeness before publish</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-2b" hidden><p>Materials are validated before publish, so gaps surface before the meeting.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-2c"><span>What changed this period</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-2c" hidden><p>New or revised materials are marked as they enter the package.</p></div>
-          </div>
-        </div>
-        <div class="drawer__panel" data-drawer-panel="oversight" hidden>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-3a"><span>Fund, adviser, provider views</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-3a" hidden><p>Fund-level, adviser-level, and service-provider views replace one undifferentiated binder.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-3b"><span>15(c) contract and fee context</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-3b" hidden><p>Fees, expenses, and peer comparison sit beside the adviser response.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-3c"><span>One request across partners</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-3c" hidden><p>Legal, Compliance, Custodian, and Distribution share one aligned board-report request.</p></div>
-          </div>
-        </div>
-        <div class="drawer__panel" data-drawer-panel="document" hidden>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-4a"><span>A reading assistant per trustee</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-4a" hidden><p>Each trustee can summarize, question, and annotate the book; the trustee still decides.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-4b"><span>Compare periods and versions</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-4b" hidden><p>Period, version, and response comparison surfaces change before the meeting.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-4c"><span>Redlines against board rules</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-4c" hidden><p>The assistant redlines against the board’s rules; a person validates before briefing.</p></div>
-          </div>
-        </div>
-        <div class="drawer__panel" data-drawer-panel="exceptions" hidden>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-5a"><span>Issues before the meeting</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-5a" hidden><p>Changes and exceptions surface as materials arrive, in the pre-read.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-5b"><span>Owners and escalation</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-5b" hidden><p>Findings get an owner, an escalation path, and a follow-up on the agenda.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-5c"><span>Source-linked resolution</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-5c" hidden><p>Closure evidence stays linked to the source passage and the board record.</p></div>
-          </div>
-        </div>
-        <div class="drawer__panel" data-drawer-panel="insights" hidden>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-6a"><span>Board-ready briefings</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-6a" hidden><p>Briefings assemble the pre-read around deltas, trends, and exceptions.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-6b"><span>Dashboards that follow role</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-6b" hidden><p>Trustees, officers, and advisers see the oversight picture their role requires.</p></div>
-          </div>
-          <div class="drawer__acc">
-            <button type="button" class="drawer__btn" aria-expanded="false" aria-controls="dx-6c"><span>Recurring reports, continuous cycle</span><span class="drawer__chev" aria-hidden="true"></span></button>
-            <div class="drawer__body" id="dx-6c" hidden><p>CCO, legal, and committee reports stay on a continuous, exportable cycle.</p></div>
-          </div>
-        </div>
+        <p class="p4__exline" data-p4-line>Collect, validate, publish meeting materials.</p>
       </div>
-
-      <p class="stage__human">AI assists with review and preparation. Trustees retain independent judgment and final decision authority.</p>
+      <div class="p4__pills" role="tablist" aria-label="Platform capabilities">
+        <button type="button" class="p4__pill" data-p4-pill="0">Workspaces</button>
+        <button type="button" class="p4__pill is-on" data-p4-pill="1">Board Package</button>
+        <button type="button" class="p4__pill" data-p4-pill="2">Fund &amp; Adviser</button>
+        <button type="button" class="p4__pill" data-p4-pill="3">Documents</button>
+        <button type="button" class="p4__pill" data-p4-pill="4">Exceptions</button>
+        <button type="button" class="p4__pill" data-p4-pill="5">Insights</button>
+      </div>
+      <div class="p4__drawers" data-p4-drawers></div>
     </div>
   </div>
 </section>
 
-<!-- ───────────── AI CAPABILITY MAP ───────────── -->
-<section class="band" id="ai" aria-labelledby="ai-h">
-  <div class="wrap band__head">
-    <p class="eyebrow reveal">AI capability map</p>
-    <h2 id="ai-h" class="h2 reveal">AI skills for fund boards</h2>
-    <p class="body reveal">Built for 1940 Act documents, committees, and evidence.</p>
-  </div>
-  <div class="wrap">
-    <div class="pyramid reveal" data-pyramid>
-      <div class="pyramid__crown">
-        <p class="pyramid__layer">Outcome</p>
-        <h3>What trustees receive</h3>
-        <ul class="pyramid__outcomes" aria-label="AI outcomes">
-          <li>
-            <button type="button" class="ai-node" data-ai-node data-ai-k="Outcome" data-ai-title="Faster pre-read" data-ai-copy="Prepared reading with change and exceptions surfaced.">
-              Faster pre-read
-            </button>
-          </li>
-          <li>
-            <button type="button" class="ai-node" data-ai-node data-ai-k="Outcome" data-ai-title="Clearer exceptions" data-ai-copy="Deltas and missing items called out, not buried.">
-              Clearer exceptions
-            </button>
-          </li>
-          <li>
-            <button type="button" class="ai-node" data-ai-node data-ai-k="Outcome" data-ai-title="Better questions" data-ai-copy="Drafted questions sit beside the source passage.">
-              Better questions
-            </button>
-          </li>
-          <li>
-            <button type="button" class="ai-node" data-ai-node data-ai-k="Outcome" data-ai-title="Defensible oversight" data-ai-copy="Source-linked findings support the board file.">
-              Defensible oversight
-            </button>
-          </li>
-        </ul>
+<!-- ───────────── AI CAPABILITY MAP · A2 Architectural Color-Blocked Prism ───────────── -->
+<section class="a2" id="ai" aria-labelledby="ai-h" data-a2>
+  <div class="wrap a2__grid">
+    <div class="a2__copy">
+      <p class="a2__eye">AI capability map</p>
+      <h2 id="ai-h" class="a2__title">AI skills for fund boards</h2>
+      <ul class="a2__legend">
+        <li data-a2-tier="outcome"><i class="a2__lg a2__lg--tri" aria-hidden="true"></i>Outcome layer</li>
+        <li data-a2-tier="committee"><i class="a2__lg a2__lg--sq" aria-hidden="true"></i>Committee layer</li>
+        <li data-a2-tier="foundation"><i class="a2__lg a2__lg--nv" aria-hidden="true"></i>Foundation layer</li>
+      </ul>
+      <p class="a2__human">AI prepares, compares, flags, and documents. Trustees retain independent judgment and final decision authority.</p>
+    </div>
+    <div class="a2__prism">
+      <div class="a2__crown">
+        <svg viewBox="0 0 420 170" aria-hidden="true" focusable="false">
+          <polygon points="210,0 420,170 0,170" fill="#E0A526"/>
+          <polygon points="210,0 420,170 210,170" fill="#C98E17"/>
+          <polygon points="210,0 300,170 120,170" fill="#EBB53E" opacity=".55"/>
+        </svg>
+        <div class="a2__crown-ui">
+          <p class="a2__olabel">Outcome</p>
+          <div class="a2__outs">
+            <button type="button" class="a2__out" data-a2-node="o1">Faster pre-read</button>
+            <button type="button" class="a2__out" data-a2-node="o2">Clearer exceptions</button>
+            <button type="button" class="a2__out" data-a2-node="o3">Better questions</button>
+            <button type="button" class="a2__out" data-a2-node="o4">Defensible oversight</button>
+          </div>
+        </div>
       </div>
-
-      <div class="pyramid__mid" role="list">
-        <button type="button" class="pillar ai-node" data-ai-node data-ai-k="Committee" data-ai-title="Board of Trustees" data-ai-copy="Board-book briefing, fund scan, compliance review.">
-          <span class="pillar__layer">Committee</span>
-          <h3>Board of Trustees</h3>
-        </button>
-        <button type="button" class="pillar ai-node" data-ai-node data-ai-k="Committee" data-ai-title="Contract Committee" data-ai-copy="15(c) review, FUSE analysis, expense and peer comparison." data-ai-href="#demo" data-ai-link="See the 15(c) demo">
-          <span class="pillar__layer">Committee</span>
-          <h3>Contract Committee</h3>
-        </button>
-        <button type="button" class="pillar ai-node" data-ai-node data-ai-k="Committee" data-ai-title="Regulatory Oversight" data-ai-copy="CCO review, liquidity, derivatives, ethics scans.">
-          <span class="pillar__layer">Committee</span>
-          <h3>Regulatory Oversight</h3>
-        </button>
-        <button type="button" class="pillar ai-node" data-ai-node data-ai-k="Committee" data-ai-title="Audit Committee" data-ai-copy="Semiannual report, auditor presentation, statement issues.">
-          <span class="pillar__layer">Committee</span>
-          <h3>Audit Committee</h3>
-        </button>
-        <button type="button" class="pillar ai-node" data-ai-node data-ai-k="Committee" data-ai-title="Nominating &amp; Governance" data-ai-copy="Meeting summary, callouts, governance tracking.">
-          <span class="pillar__layer">Committee</span>
-          <h3>Nominating &amp; Governance</h3>
-        </button>
+      <div class="a2__comms">
+        <button type="button" class="a2__comm" data-a2-node="c1">Board of Trustees</button>
+        <button type="button" class="a2__comm is-on" data-a2-node="c2">Contract Committee <span class="a2__badge">15(c)</span></button>
+        <button type="button" class="a2__comm" data-a2-node="c3">Regulatory Oversight</button>
+        <button type="button" class="a2__comm" data-a2-node="c4">Audit Committee</button>
+        <button type="button" class="a2__comm" data-a2-node="c5">Nominating &amp; Governance</button>
       </div>
-
-      <div class="pyramid__base">
-        <button type="button" class="bedrock ai-node" data-ai-node data-ai-k="Foundation" data-ai-title="Secure Document Intake" data-ai-copy="Ingest, classify, index, retain source materials.">
-          <h3>Secure Document Intake</h3>
-        </button>
-        <button type="button" class="bedrock ai-node" data-ai-node data-ai-k="Foundation" data-ai-title="Reading &amp; Briefing Assistant" data-ai-copy="Summaries, Q&amp;A, annotations, meeting briefs.">
-          <h3>Reading &amp; Briefing Assistant</h3>
-        </button>
-        <button type="button" class="bedrock ai-node" data-ai-node data-ai-k="Foundation" data-ai-title="Change &amp; Delta Detection" data-ai-copy="Compare periods, versions, responses, exceptions.">
-          <h3>Change &amp; Delta Detection</h3>
-        </button>
-        <button type="button" class="bedrock ai-node" data-ai-node data-ai-k="Foundation" data-ai-title="Evidence &amp; Audit Trail" data-ai-copy="Source-linked outputs, approvals, actions, records.">
-          <h3>Evidence &amp; Audit Trail</h3>
-        </button>
-        <button type="button" class="bedrock ai-node" data-ai-node data-ai-k="Foundation" data-ai-title="Governance Copilot" data-ai-copy="Role-aware help for trustees, officers, advisers.">
-          <h3>Governance Copilot</h3>
-        </button>
+      <div class="a2__found">
+        <button type="button" class="a2__bed" data-a2-node="f1">Secure Document Intake</button>
+        <button type="button" class="a2__bed" data-a2-node="f2">Reading &amp; Briefing Assistant</button>
+        <button type="button" class="a2__bed" data-a2-node="f3">Change &amp; Delta Detection</button>
+        <button type="button" class="a2__bed" data-a2-node="f4">Evidence &amp; Audit Trail</button>
+        <button type="button" class="a2__bed" data-a2-node="f5">Governance Copilot</button>
       </div>
-
-      <div class="ai-tip" data-ai-tip hidden>
-        <p class="ai-tip__line"><span data-ai-tip-title></span> — <span data-ai-tip-copy></span></p>
-        <a class="ai-tip__link link-u" data-ai-tip-link href="#demo" hidden></a>
+      <div class="a2__strip" data-a2-strip>
+        <i class="a2__bar" data-a2-bar aria-hidden="true"></i>
+        <div class="a2__strip-body">
+          <p class="a2__sk" data-a2-k>Committee layer</p>
+          <p class="a2__sname" data-a2-name>Contract Committee · 15(c)</p>
+          <p class="a2__sline" data-a2-line>15(c) response review · FUSE analysis · Expense and peer comparison</p>
+          <a class="a2__demo" data-a2-demo href="#demo">See the 15(c) demo</a>
+        </div>
       </div>
-      <p class="pyramid__human">AI prepares, compares, flags, and documents. Trustees retain independent judgment and final decision authority.</p>
     </div>
   </div>
 </section>
 
-<!-- ───────────── SECURITY & TRUST ───────────── -->
-<section class="trust-band" id="security" aria-labelledby="sec-h">
-  <div class="wrap band__head">
-    <p class="eyebrow reveal">Security &amp; trust</p>
-    <h2 id="sec-h" class="h2 reveal">Secure workspace, attached record</h2>
-    <p class="body reveal">Oversight evidence stays with a role and a source.</p>
-  </div>
-  <div class="wrap trust reveal">
-    <div class="trust__art" aria-hidden="true">
-      <svg viewBox="0 0 360 360" focusable="false">
-        <circle cx="180" cy="180" r="158" fill="none" stroke="rgba(11,31,63,.12)" stroke-width="1"/>
-        <circle cx="180" cy="180" r="118" fill="none" stroke="rgba(0,96,158,.18)" stroke-width="1"/>
-        <polygon points="180,56 286,260 74,260" fill="none" stroke="#1f396d" stroke-width="1.2"/>
-        <polygon points="180,92 254,244 106,244" fill="none" stroke="#00609e" stroke-width="1.2"/>
-        <polygon points="180,128 222,228 138,228" fill="none" stroke="#c4a15a" stroke-width="1.2"/>
-        <circle cx="180" cy="180" r="6" fill="#00609e"/>
-      </svg>
-    </div>
-    <div class="trust__calls">
-      <article class="trust-call">
-        <span class="trust-call__geo trust-call__geo--circle" aria-hidden="true"></span>
-        <div><h3>Secure Workspace</h3><p>Materials, workflows, and evidence in one environment.</p></div>
-      </article>
-      <article class="trust-call">
-        <span class="trust-call__geo trust-call__geo--tri" aria-hidden="true"></span>
-        <div><h3>Role-Based Access</h3><p>Each party works from the view their role requires.</p></div>
-      </article>
-      <article class="trust-call">
-        <span class="trust-call__geo trust-call__geo--dia" aria-hidden="true"></span>
-        <div><h3>Audit Trail</h3><p>Approvals, actions, and records stay together.</p></div>
-      </article>
-      <article class="trust-call">
-        <span class="trust-call__geo trust-call__geo--circle" aria-hidden="true"></span>
-        <div><h3>Source Traceability</h3><p>Findings point back to passage, version, and document.</p></div>
-      </article>
-      <p class="trust__human">Fiduciary duties remain with the human directors.</p>
-    </div>
-  </div>
+<!-- ───────────── MEETINGS · M2 Dark Cadence Ribbon ───────────── -->
+<section class="m2" id="meetings" aria-labelledby="meet-h" data-m2>
   <div class="wrap">
-    <p class="band__note reveal">Human validation sits in front of every AI reading. Controls describe platform design, not third-party certification.</p>
-  </div>
-</section>
+    <header class="m2__head">
+      <div>
+        <p class="m2__eye">Meetings</p>
+        <h2 id="meet-h" class="m2__title">Typical collaboration of the board</h2>
+      </div>
+      <div class="m2__tabs" role="tablist" aria-label="Board, Committees, Reports">
+        <button type="button" class="m2__tab" data-m2-group="0" role="tab" aria-selected="false">Board</button>
+        <button type="button" class="m2__tab is-on" data-m2-group="1" role="tab" aria-selected="true">Committees</button>
+        <button type="button" class="m2__tab" data-m2-group="2" role="tab" aria-selected="false">Reports</button>
+      </div>
+    </header>
 
-<!-- ───────────── MEETINGS ───────────── -->
-<section class="band" id="meetings" aria-labelledby="meet-h">
-  <div class="wrap band__head">
-    <p class="eyebrow reveal">Meetings</p>
-    <h2 id="meet-h" class="h2 reveal">Typical board collaboration</h2>
-    <p class="body reveal">Representative sittings, not an exhaustive list.</p>
-  </div>
-  <div class="wrap meet-tax reveal">
-    <p class="meet-tax__fiduciary">Fiduciary duties remain with the human directors.</p>
-    <div class="meet-tier meet-tier--board">
-      <div class="meet-tier__head"><span class="meet-tier__geo meet-tier__geo--circle" aria-hidden="true"></span><h3>Full Board</h3></div>
-      <div class="meet-tier__row">
-        <button type="button" class="meet-item" data-meet data-problem="Static books hide what changed." data-kpi="Board-book prep cycle time">
-          <span class="meet-item__geo meet-item__geo--circle" aria-hidden="true"></span>
-          <span><strong>Board Meeting</strong></span>
+    <div class="m2__ribbon">
+      <div class="m2__rail" aria-hidden="true"></div>
+      <div class="m2__chips" data-m2-chips>
+        <button type="button" class="m2__chip" data-m2-meet="0" data-group="0">
+          <span class="m2__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="currentColor"/></svg></span>
+          <span>Board Meeting</span>
         </button>
-        <button type="button" class="meet-item" data-meet data-problem="Special sittings still need a complete book." data-kpi="Trustee pre-read turnaround">
-          <span class="meet-item__geo meet-item__geo--circle" aria-hidden="true"></span>
-          <span><strong>Board Meeting (Special)</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="1" data-group="0">
+          <span class="m2__mark m2__mark--ring"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+          <span>Board Meeting (Special)</span>
         </button>
-      </div>
-    </div>
-    <div class="meet-tier meet-tier--core">
-      <div class="meet-tier__head"><span class="meet-tier__geo meet-tier__geo--tri" aria-hidden="true"></span><h3>Core Committees</h3></div>
-      <div class="meet-tier__row">
-        <button type="button" class="meet-item" data-meet data-problem="Urgent items still need owner and record." data-kpi="Exception-to-closure time">
-          <span class="meet-item__geo meet-item__geo--tri" aria-hidden="true"></span>
-          <span><strong>Executive Committee</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="2" data-group="1">
+          <span class="m2__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,2.5 18,17 2,17" fill="currentColor"/></svg></span>
+          <span>Executive Committee</span>
         </button>
-        <button type="button" class="meet-item" data-meet data-problem="Compensation files arrive from several parties." data-kpi="Compensation-pack assembly time">
-          <span class="meet-item__geo meet-item__geo--tri" aria-hidden="true"></span>
-          <span><strong>Compensation Committee</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="3" data-group="1">
+          <span class="m2__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,2.5 18,17 2,17" fill="currentColor"/></svg></span>
+          <span>Compensation Committee</span>
         </button>
-        <button type="button" class="meet-item" data-meet data-problem="Static 15(c) responses hide period changes." data-kpi="15(c) delta review time">
-          <span class="meet-item__geo meet-item__geo--tri" aria-hidden="true"></span>
-          <span><strong>Contract Committee</strong></span>
+        <button type="button" class="m2__chip is-on" data-m2-meet="4" data-group="1">
+          <span class="m2__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,2.5 18,17 2,17" fill="currentColor"/></svg></span>
+          <span>Contract Committee</span>
         </button>
-        <button type="button" class="meet-item" data-meet data-problem="Governance notes scatter across minutes." data-kpi="Governance-record close time">
-          <span class="meet-item__geo meet-item__geo--tri" aria-hidden="true"></span>
-          <span><strong>Nominating &amp; Governance</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="5" data-group="1">
+          <span class="m2__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,2.5 18,17 2,17" fill="currentColor"/></svg></span>
+          <span>Nominating &amp; Governance</span>
         </button>
-      </div>
-    </div>
-    <div class="meet-tier meet-tier--over">
-      <div class="meet-tier__head"><span class="meet-tier__geo meet-tier__geo--dia" aria-hidden="true"></span><h3>Oversight &amp; Reporting</h3></div>
-      <div class="meet-tier__row">
-        <button type="button" class="meet-item" data-meet data-problem="CCO materials arrive after compilation." data-kpi="CCO-report pre-read time">
-          <span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span>
-          <span><strong>Regulatory Oversight</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="6" data-group="1">
+          <span class="m2__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1.8 18.2,10 10,18.2 1.8,10" fill="currentColor"/></svg></span>
+          <span>Regulatory Oversight</span>
         </button>
-        <button type="button" class="meet-item" data-meet data-problem="Findings stall without owner and evidence." data-kpi="Exception-to-closure time">
-          <span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span>
-          <span><strong>Risk &amp; Compliance</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="7" data-group="1">
+          <span class="m2__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1.8 18.2,10 10,18.2 1.8,10" fill="currentColor"/></svg></span>
+          <span>Risk &amp; Compliance</span>
         </button>
-        <button type="button" class="meet-item" data-meet data-problem="Pricing judgments need a source trail." data-kpi="Valuation-pack assembly time">
-          <span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span>
-          <span><strong>Valuation Committee</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="8" data-group="1">
+          <span class="m2__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1.8 18.2,10 10,18.2 1.8,10" fill="currentColor"/></svg></span>
+          <span>Valuation Committee</span>
         </button>
-        <button type="button" class="meet-item" data-meet data-problem="Statements hide unflagged issues." data-kpi="Audit-cycle close time">
-          <span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span>
-          <span><strong>Audit Committee</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="9" data-group="1">
+          <span class="m2__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1.8 18.2,10 10,18.2 1.8,10" fill="currentColor"/></svg></span>
+          <span>Audit Committee</span>
         </button>
-        <button type="button" class="meet-item" data-meet data-problem="Officer memos disconnect from actions." data-kpi="Officer-report pre-read time">
-          <span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span>
-          <span><strong>CCO / CFO / COO Report</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="10" data-group="2">
+          <span class="m2__mark m2__mark--sq"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.2" y="3.2" width="13.6" height="13.6" rx="2" fill="currentColor"/></svg></span>
+          <span>CCO / CFO / COO Report</span>
         </button>
-        <button type="button" class="meet-item" data-meet data-problem="Legal memos disconnect from board questions." data-kpi="Legal-memo briefing time">
-          <span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span>
-          <span><strong>Legal Regulatory Report</strong></span>
+        <button type="button" class="m2__chip" data-m2-meet="11" data-group="2">
+          <span class="m2__mark m2__mark--sq"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.2" y="3.2" width="13.6" height="13.6" rx="2" fill="currentColor"/></svg></span>
+          <span>Legal Regulatory Report</span>
         </button>
       </div>
     </div>
-  </div>
-  <div class="meet-pop" id="meet-pop" data-meet-pop hidden role="tooltip">
-    <p class="meet-pop__k">Problem</p>
-    <p data-meet-problem></p>
-    <p class="meet-pop__k">KPI</p>
-    <p class="meet-pop__kpi" data-meet-kpi></p>
+
+    <div class="m2__spot" data-m2-spot>
+      <div class="m2__prob">
+        <i class="m2__orb" data-m2-orb aria-hidden="true"></i>
+        <p class="m2__gk"><span data-m2-shape></span> <span data-m2-glabel>Committees</span></p>
+        <p class="m2__mname" data-m2-name>Contract Committee</p>
+        <p class="m2__pk">Critical problem</p>
+        <p class="m2__pline" data-m2-problem>Static 15(c) responses hide period changes.</p>
+      </div>
+      <div class="m2__kpi" data-m2-kpi-pane>
+        <i class="m2__tri" aria-hidden="true"></i>
+        <p class="m2__kk">Governance KPI · time-bound</p>
+        <p class="m2__kval" data-m2-kpi>15(c) delta review time</p>
+        <p class="m2__knote">Measured across the sitting cycle.</p>
+      </div>
+    </div>
+    <p class="m2__note">Representative sittings, not an exhaustive list. Fiduciary duties remain with the human directors.</p>
   </div>
 </section>
 
@@ -745,77 +588,104 @@
   </div>
 </section>
 
-<!-- ───────────── CONTACT ───────────── -->
-<section class="final" id="contact" aria-labelledby="cta-h">
-  <div class="final__art" aria-hidden="true" data-final-art></div>
-  <div class="contact-split">
-    <div class="contact-split__edit">
-      <svg class="contact-split__geo" viewBox="0 0 280 240" aria-hidden="true" focusable="false">
-        <polygon points="140,12 268,228 12,228" fill="#58bceb" opacity=".28"/>
-        <polygon points="140,48 232,216 48,216" fill="#00609e" opacity=".45"/>
-        <polygon points="140,84 196,204 84,204" fill="#1f396d" opacity=".7"/>
-        <circle cx="140" cy="168" r="18" fill="#e89b2d"/>
-      </svg>
-      <p class="eyebrow reveal">Contact</p>
-      <h2 id="cta-h" class="h1 reveal">From discovery to launch</h2>
-      <p class="body reveal">Demo, 30-day evaluation, or general enquiry.</p>
-      <p class="contact__phone reveal"><a class="cta cta--sm" href="tel:+14159350474">+1 415-935-0474</a></p>
-      <ol class="journey reveal">
-        <li>
-          <span class="journey__geo" aria-hidden="true">01</span>
-          <div><h3>Discover</h3><p>Workflow and AI-skill assessment.</p></div>
-        </li>
-        <li>
-          <span class="journey__geo" aria-hidden="true">02</span>
-          <div><h3>Configure &amp; Validate</h3><p>Pilot with validated committee use cases.</p></div>
-        </li>
-        <li>
-          <span class="journey__geo" aria-hidden="true">03</span>
-          <div><h3>Launch &amp; Scale</h3><p>Live board workflows and onboarding.</p></div>
-        </li>
-      </ol>
+<!-- ───────────── SECURITY + CONTACT · S1 Vault Navy + Floating Split ───────────── -->
+<section class="s1" id="security" aria-labelledby="sec-h">
+  <div class="s1__vault">
+    <div class="wrap">
+      <header class="s1__head">
+        <div>
+          <p class="s1__eye">Security &amp; trust</p>
+          <h2 id="sec-h" class="s1__title">Secure workspace, attached record</h2>
+        </div>
+        <p class="s1__aside">Oversight evidence stays with a role and a source.</p>
+      </header>
+      <div class="s1__pillars">
+        <article class="s1__pillar">
+          <span class="s1__num" aria-hidden="true">01</span>
+          <svg class="s1__ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="21" width="30" height="21" rx="4" fill="#60A5FA"/><path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#60A5FA" stroke-width="3"/><circle cx="24" cy="31" r="3.2" fill="#0B1221"/></svg>
+          <h3>Secure Workspace</h3>
+          <p>Materials, workflows, and evidence in one environment.</p>
+        </article>
+        <article class="s1__pillar">
+          <span class="s1__num" aria-hidden="true">02</span>
+          <svg class="s1__ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#F59E0B" stroke-width="2"/><circle cx="24" cy="24" r="11" fill="none" stroke="#F59E0B" stroke-width="2" opacity=".6"/><circle cx="24" cy="20" r="4" fill="#F59E0B"/><path d="M16 32c2-5 14-5 16 0" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <h3>Role-Based Access</h3>
+          <p>Each party works from the view their role requires.</p>
+        </article>
+        <article class="s1__pillar">
+          <span class="s1__num" aria-hidden="true">03</span>
+          <svg class="s1__ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="9" r="3" fill="#60A5FA"/><rect x="20" y="6.5" width="22" height="5" rx="2.5" fill="#60A5FA"/><line x1="12" y1="12" x2="12" y2="16" stroke="#60A5FA" stroke-width="1.6"/><circle cx="12" cy="19" r="3" fill="#60A5FA"/><rect x="20" y="16.5" width="19" height="5" rx="2.5" fill="#60A5FA" opacity=".72"/><line x1="12" y1="22" x2="12" y2="26" stroke="#60A5FA" stroke-width="1.6"/><circle cx="12" cy="29" r="3" fill="#60A5FA"/><rect x="20" y="26.5" width="16" height="5" rx="2.5" fill="#60A5FA" opacity=".54"/><line x1="12" y1="32" x2="12" y2="36" stroke="#60A5FA" stroke-width="1.6"/><circle cx="12" cy="39" r="3" fill="#60A5FA"/><rect x="20" y="36.5" width="13" height="5" rx="2.5" fill="#60A5FA" opacity=".36"/></svg>
+          <h3>Audit Trail</h3>
+          <p>Approvals, actions, and records stay together.</p>
+        </article>
+        <article class="s1__pillar">
+          <span class="s1__num" aria-hidden="true">04</span>
+          <svg class="s1__ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 L24 8 L40 40" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="3 4"/><circle cx="8" cy="40" r="4.5" fill="#F59E0B"/><circle cx="24" cy="8" r="4.5" fill="#F59E0B"/><rect x="35.5" y="35.5" width="9" height="9" rx="2" fill="#F59E0B"/></svg>
+          <h3>Source Traceability</h3>
+          <p>Findings point back to passage, version, and document.</p>
+        </article>
+      </div>
+      <p class="s1__note">Human validation sits in front of every AI reading. Controls describe platform design, not third-party certification.</p>
     </div>
-    <div class="contact-split__form">
-      <form class="contact-form reveal" data-contact-form data-form-endpoint="https://formsubmit.co/ajax/hello@fundtrustiq.com" novalidate>
-        <div class="contact-form__hp" aria-hidden="true">
-          <label for="cf-company-website">Company website</label>
-          <input id="cf-company-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+  </div>
+
+  <div class="s1__cream" id="contact" aria-labelledby="cta-h">
+    <div class="wrap">
+      <div class="s1__card">
+        <div class="s1__left">
+          <p class="s1__ceye">Contact</p>
+          <h2 id="cta-h" class="s1__ctitle">From discovery to launch</h2>
+          <p class="s1__clead">Demo, 30-day evaluation, or general enquiry.</p>
+          <ol class="s1__steps">
+            <li><span class="s1__sn s1__sn--a">01</span><span><b>Discover</b><small>Workflow and AI-skill assessment.</small></span></li>
+            <li><span class="s1__sn s1__sn--b">02</span><span><b>Configure &amp; Validate</b><small>Pilot with validated committee use cases.</small></span></li>
+            <li><span class="s1__sn s1__sn--c"><i>03</i></span><span><b>Launch &amp; Scale</b><small>Live board workflows and onboarding.</small></span></li>
+          </ol>
+          <p class="s1__phone"><a href="tel:+14159350474">+1 415-935-0474</a></p>
         </div>
-        <div class="contact-form__row">
-          <div class="field">
-            <label for="cf-name">Name</label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-err">
-            <p class="field__err" id="cf-name-err" hidden></p>
-          </div>
-          <div class="field">
-            <label for="cf-email">Work Email</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160" inputmode="email" aria-describedby="cf-email-err">
-            <p class="field__err" id="cf-email-err" hidden></p>
-          </div>
+        <div class="s1__right">
+          <form class="contact-form s1__form" data-contact-form data-form-endpoint="https://formsubmit.co/ajax/hello@fundtrustiq.com" novalidate>
+            <div class="contact-form__hp" aria-hidden="true">
+              <label for="cf-company-website">Company website</label>
+              <input id="cf-company-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <fieldset class="field">
+              <legend class="visually-hidden">Enquiry Type</legend>
+              <div class="enquiry-pills" role="radiogroup" aria-labelledby="cf-type-label" aria-describedby="cf-type-err">
+                <span id="cf-type-label" class="visually-hidden">Enquiry Type</span>
+                <label><input id="cf-type" type="radio" name="enquiry_type" value="Request a Demo"> Request a Demo</label>
+                <label><input type="radio" name="enquiry_type" value="30-Day Guided Evaluation"> 30-Day Guided Evaluation</label>
+                <label><input type="radio" name="enquiry_type" value="General Enquiry"> General Enquiry</label>
+              </div>
+              <p class="field__err" id="cf-type-err" hidden></p>
+            </fieldset>
+            <div class="contact-form__row">
+              <div class="field">
+                <label for="cf-name">Name</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-err">
+                <p class="field__err" id="cf-name-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="cf-email">Work Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160" inputmode="email" aria-describedby="cf-email-err">
+                <p class="field__err" id="cf-email-err" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-org">Organization / Trust</label>
+              <input id="cf-org" name="organization" type="text" autocomplete="organization" required maxlength="160" aria-describedby="cf-org-err">
+              <p class="field__err" id="cf-org-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="4" required maxlength="4000" aria-describedby="cf-message-err"></textarea>
+              <p class="field__err" id="cf-message-err" hidden></p>
+            </div>
+            <button class="contact-form__submit s1__send" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
+            <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <div class="field">
-          <label for="cf-org">Organization / Trust</label>
-          <input id="cf-org" name="organization" type="text" autocomplete="organization" required maxlength="160" aria-describedby="cf-org-err">
-          <p class="field__err" id="cf-org-err" hidden></p>
-        </div>
-        <fieldset class="field">
-          <legend>Enquiry Type</legend>
-          <div class="enquiry-pills" role="radiogroup" aria-labelledby="cf-type-label" aria-describedby="cf-type-err">
-            <span id="cf-type-label" class="visually-hidden">Enquiry Type</span>
-            <label><input id="cf-type" type="radio" name="enquiry_type" value="Request a Demo"> Request a Demo</label>
-            <label><input type="radio" name="enquiry_type" value="30-Day Guided Evaluation"> 30-Day Guided Evaluation</label>
-            <label><input type="radio" name="enquiry_type" value="General Enquiry"> General Enquiry</label>
-          </div>
-          <p class="field__err" id="cf-type-err" hidden></p>
-        </fieldset>
-        <div class="field">
-          <label for="cf-message">Message</label>
-          <textarea id="cf-message" name="message" rows="5" required maxlength="4000" aria-describedby="cf-message-err"></textarea>
-          <p class="field__err" id="cf-message-err" hidden></p>
-        </div>
-        <button class="contact-form__submit" type="submit">Send enquiry</button>
-        <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
-      </form>
+      </div>
     </div>
   </div>
 </section>
@@ -834,6 +704,6 @@
 </footer>
 
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/main.js?v=24" defer></script>
+<script src="js/main.js?v=25" defer></script>
 </body>
 </html>
