@@ -244,68 +244,7 @@
     if (px && !RM) { const r = px.parentElement.parentElement.getBoundingClientRect(); px.style.setProperty('--py', ((r.top + r.height / 2 - innerHeight / 2) * -.12) + 'px'); }
   };
 
-  /* ── Platform modules structure UI ── */
-  $$('[data-apps]').forEach(root => {
-    const tabs = $$('.apps__pills [role=tab]', root);
-    const panels = tabs.map(t => d.getElementById(t.getAttribute('aria-controls')));
-    const prev = $('[data-apps-prev]', root);
-    const next = $('[data-apps-next]', root);
-    let index = Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'));
-
-    const bindAccordion = panel => {
-      const side = $('[data-apps-side]', panel);
-      if (!side || side.dataset.bound) return;
-      side.dataset.bound = '1';
-      $$('.apps__acc', side).forEach(acc => {
-        const btn = $('.apps__acc-btn', acc);
-        const list = $('.apps__checks', acc);
-        if (!btn || !list) return;
-        btn.addEventListener('click', () => {
-          const open = !acc.classList.contains('is-open');
-          $$('.apps__acc', side).forEach(other => {
-            const on = other === acc && open;
-            other.classList.toggle('is-open', on);
-            const b = $('.apps__acc-btn', other), l = $('.apps__checks', other);
-            if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
-            if (l) l.hidden = !on;
-          });
-        });
-      });
-    };
-
-    const show = i => {
-      index = (i + tabs.length) % tabs.length;
-      tabs.forEach((t, n) => {
-        const on = n === index;
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-        const p = panels[n];
-        if (!p) return;
-        p.hidden = !on;
-        p.classList.toggle('is-active', on);
-        if (on) bindAccordion(p);
-      });
-    };
-
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(i));
-      t.addEventListener('keydown', e => {
-        const k = { ArrowRight: 1, ArrowLeft: -1, Home: 'home', End: 'end' }[e.key];
-        if (k == null) return;
-        e.preventDefault();
-        if (k === 'home') show(0);
-        else if (k === 'end') show(tabs.length - 1);
-        else show(i + k);
-        tabs[index].focus();
-      });
-    });
-    if (prev) prev.addEventListener('click', () => show(index - 1));
-    if (next) next.addEventListener('click', () => show(index + 1));
-    show(index);
-  });
-
   /* ── Product demo: 4 steps, loading phases, autoplay only while in view ── */
-  let onTimeline = () => {};
   const STEP_MS = 7800;
   const demo = $('[data-demo]');
   if (demo) {
@@ -512,232 +451,253 @@
     });
   }
 
-  /* ── Governance ECG timeline. Path from dots; steps walk 01→04 in a loop. ── */
-  const timeline = $('[data-timeline]');
-  if (timeline) {
-    const svg = $('[data-ecg-svg]', timeline);
-    const draw = $('[data-ecg]', timeline);
-    const base = $('[data-ecg-base]', timeline);
-    const beats = $$('[data-beat]', timeline);
-    const points = beats.map(b => b.closest('.tpoint'));
-    const grad = $('#ecg-grad');
-    const STEP_MS = 2400;
-    let sig = '', step = 0, timer = null, inView = false;
-    const build = (pts, vertical, w, h) => {
-      const n = v => v.toFixed(1);
-      if (!pts.length) return '';
-      if (!vertical) {
-        let path = `M 0 ${n(pts[0].y)}`;
-        pts.forEach(p => {
-          path += ` L ${n(p.x - 42)} ${n(p.y)} L ${n(p.x - 24)} ${n(p.y + 8)} L ${n(p.x - 10)} ${n(p.y - 6)} L ${n(p.x)} ${n(p.y - 38)} L ${n(p.x + 9)} ${n(p.y + 12)} L ${n(p.x + 24)} ${n(p.y)}`;
-        });
-        return path + ` L ${n(w)} ${n(pts[pts.length - 1].y)}`;
-      }
-      let path = `M ${n(pts[0].x)} 0`;
-      pts.forEach(p => {
-        path += ` L ${n(p.x)} ${n(p.y - 32)} L ${n(p.x - 8)} ${n(p.y - 14)} L ${n(p.x + 22)} ${n(p.y)} L ${n(p.x - 9)} ${n(p.y + 11)} L ${n(p.x)} ${n(p.y + 26)}`;
-      });
-      return path + ` L ${n(pts[pts.length - 1].x)} ${n(h)}`;
-    };
-    const paintStep = i => {
-      if (!points.length) return;
-      points.forEach((el, idx) => el.classList.toggle('is-on', idx === i));
-      const p = (i + 1) / points.length;
-      draw.style.strokeDashoffset = String(1 - p);
-    };
-    const stopWalk = () => { if (timer) { clearInterval(timer); timer = null; } };
-    const startWalk = () => {
-      if (RM || timer || !points.length) return;
-      paintStep(step);
-      timer = setInterval(() => {
-        step = (step + 1) % points.length;
-        paintStep(step);
-      }, STEP_MS);
-    };
-    const layoutTimeline = () => {
-      const w = timeline.clientWidth, h = timeline.clientHeight;
-      if (w < 2 || h < 2) return;
-      const vertical = matchMedia('(max-width: 991px)').matches;
-      const host = timeline.getBoundingClientRect();
-      const pts = beats.map(dot => {
-        const r = dot.getBoundingClientRect();
-        return { x: r.left + r.width / 2 - host.left, y: r.top + r.height / 2 - host.top };
-      });
-      const next = (vertical ? 'v' : 'h') + ':' + w + 'x' + h + ':' + pts.map(p => p.x.toFixed(0) + ',' + p.y.toFixed(0)).join(';');
-      if (next === sig) return;
-      sig = next;
-      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      if (grad) {
-        grad.setAttribute('x1', '0'); grad.setAttribute('y1', '0');
-        grad.setAttribute('x2', vertical ? '0' : String(w));
-        grad.setAttribute('y2', vertical ? String(h) : '0');
-      }
-      const dAttr = build(pts, vertical, w, h);
-      base.setAttribute('d', dAttr);
-      draw.setAttribute('d', dAttr);
-      if (RM) {
-        draw.style.strokeDashoffset = '0';
-        points.forEach(p => p.classList.add('is-on'));
-      } else paintStep(step);
-    };
-    onTimeline = () => {};
-    layoutTimeline();
-    if (window.ResizeObserver) new ResizeObserver(() => layoutTimeline()).observe(timeline);
-    else addEventListener('resize', layoutTimeline);
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(layoutTimeline);
-    if (RM) points.forEach(p => p.classList.add('is-on'));
-    else {
-      const tio = new IntersectionObserver(es => es.forEach(e => {
-        inView = e.isIntersecting;
-        if (inView) startWalk();
-        else stopWalk();
-      }), { threshold: .28 });
-      tio.observe(timeline);
-      d.addEventListener('visibilitychange', () => {
-        if (d.hidden) stopWalk();
-        else if (inView) startWalk();
-      });
+  /* ── Platform operating model: wrapped autoplay loop ── */
+  const pillCopy = {
+    workspaces: {
+      workspace: 'Meetings, agendas, and committee work stay in one governed environment rather than scattered files.',
+      access: 'Trustees, officers, and committee members each see the meetings and actions their role requires.',
+      audit: 'Approvals and committee actions stay on the record after the meeting.',
+      source: 'Agenda items point back to the materials and decisions they rest on.'
+    },
+    package: {
+      workspace: 'Materials from internal and service-provider sources land in one governed workspace.',
+      access: 'Meeting-ready materials publish to the roles that should receive them.',
+      audit: 'Validated package items remain on the record after they are published.',
+      source: 'Each published item traces to the source document that entered intake.'
+    },
+    oversight: {
+      workspace: 'Fund, adviser, and service-provider views sit in the same secure environment as the board book.',
+      access: 'Fund-level and adviser-level views follow the role of the person reviewing.',
+      audit: 'Adviser and fund reviews keep a record of what was considered.',
+      source: 'Contract, fee, and peer context traces to the adviser response and source files.'
+    },
+    document: {
+      workspace: 'Search, summaries, and annotations stay inside the governed workspace.',
+      access: 'The reading assistant is customizable for every board member as a preparation companion.',
+      audit: 'Summaries and comparisons remain linked to the review that produced them.',
+      source: 'Summaries, comparisons, and exceptions point to the passage, version, and document.'
+    },
+    exceptions: {
+      workspace: 'Changes, owners, and resolution evidence remain in the same controlled space.',
+      access: 'Owners and escalations follow the role assigned to the issue.',
+      audit: 'Assigned actions and evidence of resolution stay together.',
+      source: 'Each finding stays linked to the source that surfaced it.'
+    },
+    insights: {
+      workspace: 'Dashboards and briefings are produced inside the governed environment.',
+      access: 'Role-based dashboards and board-ready briefings match the reader.',
+      audit: 'Recurring reports and exported records support defensible oversight.',
+      source: 'Briefings cite the underlying documents rather than a disconnected recap.'
     }
-  }
-
-  /* ── Editorial infographics: orbit, flow, personas, AI pillars ── */
-  const capCopy = {
-    workspaces: ['Board & Committee Workspaces', 'Meetings, agendas, actions, approvals, and committee workspaces.'],
-    package: ['Board Package Automation', 'Collect, organize, validate, and publish meeting-ready materials.'],
-    oversight: ['Fund & Adviser Oversight', 'Fund-level, adviser-level, and service-provider views.'],
-    document: ['Document Intelligence', 'Search, summarize, compare versions, annotate, and trace sources.'],
-    exceptions: ['Exception & Action Management', 'Identify changes, assign owners, escalate issues, and evidence resolution.'],
-    insights: ['Governance Insights & Reporting', 'Role-based dashboards, recurring reports, and board-ready briefings.']
   };
+  const stagePrimary = { connect: 'package', orchestrate: 'oversight', understand: 'document', evidence: 'exceptions' };
   const stageCaps = {
-    connect: ['package', 'document'],
-    orchestrate: ['workspaces', 'oversight'],
+    connect: ['package', 'workspaces'],
+    orchestrate: ['oversight', 'package', 'workspaces'],
     understand: ['document', 'insights'],
     evidence: ['exceptions', 'insights']
   };
-  const orbit = $('[data-orbit]');
-  if (orbit) {
-    const nodes = $$('.orbit-node', orbit);
-    const title = $('[data-orbit-title]', orbit);
-    const copy = $('[data-orbit-copy]', orbit);
-    const spokes = $$('[data-spoke]', orbit);
-    const setCap = (id, syncExplorer) => {
-      const data = capCopy[id];
-      if (!data) return;
-      nodes.forEach(n => {
-        const on = n.dataset.cap === id;
-        n.classList.toggle('is-on', on);
-        n.classList.remove('is-dim');
-        n.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const stageNames = { connect: 'Connect', orchestrate: 'Orchestrate', understand: 'Understand', evidence: 'Evidence' };
+  const op = $('[data-opmodel]');
+  if (op) {
+    const stages = $$('[data-stage]', op);
+    const caps = $$('[data-cap]', op);
+    const pills = $$('[data-pill]', op);
+    const status = $('[data-op-status]', op);
+    const order = ['connect', 'orchestrate', 'understand', 'evidence'];
+    let stage = 'connect', cap = 'package', paused = false, inView = false, timer = 0, resumeT = 0;
+    const paint = () => {
+      op.dataset.activeStage = stage;
+      op.classList.toggle('is-paused', paused || RM);
+      stages.forEach(btn => {
+        const on = btn.dataset.stage === stage;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      spokes.forEach(s => s.classList.toggle('is-on', s.dataset.spoke === id));
-      if (title) title.textContent = data[0];
-      if (copy) copy.textContent = data[1];
-      if (syncExplorer) {
-        const tab = $(`.apps__pills [role=tab][aria-controls="app-p-${['workspaces','package','oversight','document','exceptions','insights'].indexOf(id) + 1}"]`);
-        if (tab) tab.click();
-      }
+      const related = stageCaps[stage] || [];
+      caps.forEach(btn => {
+        const linked = related.includes(btn.dataset.cap);
+        btn.classList.toggle('is-linked', linked);
+        btn.classList.toggle('is-on', btn.dataset.cap === cap);
+      });
+      const copy = pillCopy[cap] || pillCopy.package;
+      pills.forEach(li => {
+        const el = $('[data-pill-copy]', li);
+        if (el) el.textContent = copy[li.dataset.pill] || '';
+      });
+      if (status) status.textContent = (paused || RM ? 'Paused · ' : 'Auto-playing · ') + (stageNames[stage] || '');
     };
-    nodes.forEach((node, i) => {
-      node.addEventListener('mouseenter', () => setCap(node.dataset.cap, false));
-      node.addEventListener('focus', () => setCap(node.dataset.cap, false));
-      node.addEventListener('click', () => setCap(node.dataset.cap, true));
-      node.addEventListener('keydown', e => {
-        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (!dir) return;
-        e.preventDefault();
-        const next = nodes[(i + dir + nodes.length) % nodes.length];
-        next.focus();
-        setCap(next.dataset.cap, false);
-      });
+    const setStage = (next, nextCap) => {
+      stage = next;
+      cap = nextCap || stagePrimary[stage];
+      paint();
+    };
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    const arm = () => {
+      stop();
+      if (RM || paused || !inView || d.hidden) return;
+      timer = setTimeout(() => {
+        const i = order.indexOf(stage);
+        setStage(order[(i + 1) % order.length]);
+        arm();
+      }, 3400);
+    };
+    const pause = () => { paused = true; stop(); paint(); };
+    const resumeSoon = () => {
+      clearTimeout(resumeT);
+      resumeT = setTimeout(() => { paused = false; paint(); arm(); }, 700);
+    };
+    stages.forEach(btn => {
+      const inspect = () => { pause(); setStage(btn.dataset.stage); };
+      btn.addEventListener('mouseenter', inspect);
+      btn.addEventListener('focus', inspect);
+      btn.addEventListener('click', inspect);
     });
-    const flow = $('[data-flow]');
-    if (flow) {
-      const steps = $$('.flow-step', flow);
-      const setStage = stage => {
-        steps.forEach(s => {
-          const on = s.dataset.stage === stage;
-          s.classList.toggle('is-on', on);
-          s.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        const related = stageCaps[stage] || [];
-        nodes.forEach(n => n.classList.toggle('is-dim', related.length && !related.includes(n.dataset.cap)));
-        if (related[0]) setCap(related[0], false);
-        nodes.forEach(n => n.classList.toggle('is-dim', related.length && !related.includes(n.dataset.cap)));
+    caps.forEach(btn => {
+      const inspect = () => {
+        pause();
+        const relatedStage = (btn.dataset.stages || '').split(/\s+/).find(Boolean) || stage;
+        setStage(relatedStage, btn.dataset.cap);
       };
-      steps.forEach(step => {
-        step.addEventListener('mouseenter', () => setStage(step.dataset.stage));
-        step.addEventListener('focus', () => setStage(step.dataset.stage));
-        step.addEventListener('click', () => setStage(step.dataset.stage));
-      });
-    }
+      btn.addEventListener('mouseenter', inspect);
+      btn.addEventListener('focus', inspect);
+      btn.addEventListener('click', inspect);
+    });
+    op.addEventListener('mouseleave', resumeSoon);
+    op.addEventListener('focusout', e => { if (!op.contains(e.relatedTarget)) resumeSoon(); });
+    paint();
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) arm(); else stop();
+    }, { threshold: .28 }).observe(op);
+    d.addEventListener('visibilitychange', () => { if (d.hidden) stop(); else if (inView) arm(); });
   }
 
-  const roleCopy = {
-    board: ['Board of Trustees', 'Fiduciary anchor. Fiduciary duties and ultimate decision-making authority remain with the human directors.'],
-    sponsor: ['Fund Sponsor', 'Named on the FundTrustIQ user map with the investment advisor and sub-advisor.'],
-    advisor: ['Investment Advisor', 'Prepares and submits materials the board reviews, including contract and fee context.'],
-    subadvisor: ['Sub-Advisor', 'Works alongside the investment advisor in the same governed workspace.'],
-    officers: ['Trust COO / CFO', 'Trust officers coordinating governance operations and reporting.'],
-    compliance: ['Compliance', 'Compliance oversight, including CCO reporting to the board.'],
-    legal: ['Legal', 'Counsel supporting contract, regulatory, and board process.'],
-    custodian: ['Custodian', 'Service partner in the fund operating ecosystem.'],
-    admin: ['Administrator', 'Service partner providing administration materials to the board process.'],
-    ta: ['Transfer Agent', 'Service partner in the fund operating ecosystem.'],
-    distributor: ['Distributor', 'Distribution partner supporting board-report submissions.'],
-    auditor: ['Auditor', 'Independent auditor presenting to the Audit Committee.']
-  };
-  const eco = $('[data-eco]');
-  if (eco) {
-    const nodes = $$('[data-role]', eco);
-    const title = $('[data-eco-title]', eco);
-    const copy = $('[data-eco-copy]', eco);
-    const spokes = $$('[data-spoke]', eco);
-    const setRole = id => {
-      const data = roleCopy[id];
-      if (!data) return;
-      nodes.forEach(n => {
-        const on = n.dataset.role === id;
-        n.classList.toggle('is-on', on);
-        n.setAttribute('aria-pressed', on ? 'true' : 'false');
+  /* ── Explore capability tabs + unique expanders ── */
+  $$('[data-explore]').forEach(root => {
+    const tabs = $$('[role=tab]', root);
+    const panels = tabs.map(t => d.getElementById(t.getAttribute('aria-controls')));
+    const show = i => {
+      tabs.forEach((t, n) => {
+        const on = n === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (panels[n]) panels[n].hidden = !on;
       });
-      spokes.forEach(s => s.classList.toggle('is-on', s.dataset.spoke === id || id === 'board'));
-      if (title) title.textContent = data[0];
-      if (copy) copy.textContent = data[1];
     };
-    nodes.forEach((node, i) => {
-      node.addEventListener('mouseenter', () => setRole(node.dataset.role));
-      node.addEventListener('focus', () => setRole(node.dataset.role));
-      node.addEventListener('click', () => setRole(node.dataset.role));
-      node.addEventListener('keydown', e => {
-        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (!dir) return;
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', e => {
+        const dir = { ArrowRight: 1, ArrowLeft: -1, Home: 'home', End: 'end' }[e.key];
+        if (dir == null) return;
         e.preventDefault();
-        const next = nodes[(i + dir + nodes.length) % nodes.length];
-        next.focus();
-        setRole(next.dataset.role);
+        const n = dir === 'home' ? 0 : dir === 'end' ? tabs.length - 1 : (i + dir + tabs.length) % tabs.length;
+        show(n); tabs[n].focus();
       });
     });
-  }
+    $$('.explore__acc', root).forEach(acc => {
+      const btn = $('.explore__btn', acc);
+      const body = $('.explore__body', acc);
+      if (!btn || !body) return;
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        acc.classList.toggle('is-open', open);
+        body.hidden = !open;
+      });
+    });
+    show(Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true')));
+  });
 
+  /* ── AI map progressive disclosure ── */
   const pyramid = $('[data-pyramid]');
   if (pyramid) {
-    const pillars = $$('.pillar', pyramid);
-    pillars.forEach(p => {
-      const activate = () => {
-        pillars.forEach(other => {
-          const on = other === p;
-          other.classList.toggle('is-on', on);
-          other.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-      };
-      p.addEventListener('mouseenter', activate);
-      p.addEventListener('focus', activate);
-      p.addEventListener('click', e => {
-        if (e.target.closest('a')) return;
-        activate();
+    const tip = $('[data-ai-tip]', pyramid);
+    const nodes = $$('[data-ai-node]', pyramid);
+    const kEl = $('[data-ai-tip-k]', pyramid);
+    const tEl = $('[data-ai-tip-title]', pyramid);
+    const cEl = $('[data-ai-tip-copy]', pyramid);
+    const link = $('[data-ai-tip-link]', pyramid);
+    let pinned = null;
+    const decode = s => (s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+    const place = () => {};
+    const show = node => {
+      if (!tip) return;
+      nodes.forEach(n => n.classList.toggle('is-on', n === node));
+      if (kEl) kEl.textContent = decode(node.dataset.aiK);
+      if (tEl) tEl.textContent = decode(node.dataset.aiTitle);
+      if (cEl) cEl.textContent = decode(node.dataset.aiCopy);
+      if (link) {
+        const href = node.dataset.aiHref;
+        link.hidden = !href;
+        if (href) { link.href = href; link.textContent = decode(node.dataset.aiLink) || 'See the demo'; }
+      }
+      tip.hidden = false;
+      place(node);
+    };
+    const hide = () => {
+      if (pinned) return;
+      if (tip) tip.hidden = true;
+      nodes.forEach(n => n.classList.remove('is-on'));
+    };
+    nodes.forEach(node => {
+      node.addEventListener('mouseenter', () => { if (!pinned) show(node); });
+      node.addEventListener('focus', () => show(node));
+      node.addEventListener('click', e => {
+        e.preventDefault();
+        pinned = pinned === node ? null : node;
+        if (pinned) show(node); else hide();
       });
     });
+    pyramid.addEventListener('mouseleave', hide);
+    pyramid.addEventListener('focusout', e => { if (!pyramid.contains(e.relatedTarget) && !pinned) hide(); });
+    addEventListener('resize', () => { const on = nodes.find(n => n.classList.contains('is-on')); if (on) place(on); });
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; hide(); } });
+  }
+
+  /* ── Meetings KPI pop-ups ── */
+  const meetPop = $('[data-meet-pop]');
+  if (meetPop) {
+    const items = $$('[data-meet]');
+    let pinned = null;
+    const place = item => {
+      const r = item.getBoundingClientRect();
+      const pw = meetPop.offsetWidth, ph = meetPop.offsetHeight;
+      let left = r.left;
+      let top = r.bottom + 8;
+      if (left + pw > innerWidth - 12) left = innerWidth - pw - 12;
+      if (left < 12) left = 12;
+      if (top + ph > innerHeight - 12) top = r.top - ph - 8;
+      if (top < 12) top = 12;
+      meetPop.style.left = left + 'px';
+      meetPop.style.top = top + 'px';
+    };
+    const show = item => {
+      $('[data-meet-problem]', meetPop).textContent = item.dataset.problem || '';
+      $('[data-meet-kpi]', meetPop).textContent = item.dataset.kpi || '';
+      $('[data-meet-kpi-copy]', meetPop).textContent = item.dataset.kpiCopy || '';
+      items.forEach(n => n.classList.toggle('is-on', n === item));
+      meetPop.hidden = false;
+      place(item);
+    };
+    const hide = () => {
+      if (pinned) return;
+      meetPop.hidden = true;
+      items.forEach(n => n.classList.remove('is-on'));
+    };
+    items.forEach(item => {
+      item.addEventListener('mouseenter', () => { if (!pinned) show(item); });
+      item.addEventListener('focus', () => show(item));
+      item.addEventListener('click', () => {
+        pinned = pinned === item ? null : item;
+        if (pinned) show(item); else { meetPop.hidden = true; items.forEach(n => n.classList.remove('is-on')); }
+      });
+    });
+    const tax = $('.meet-tax');
+    if (tax) tax.addEventListener('mouseleave', hide);
+    addEventListener('scroll', () => { const on = items.find(n => n.classList.contains('is-on')); if (on && !meetPop.hidden) place(on); }, { passive: true });
+    addEventListener('resize', () => { const on = items.find(n => n.classList.contains('is-on')); if (on && !meetPop.hidden) place(on); });
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; meetPop.hidden = true; items.forEach(n => n.classList.remove('is-on')); } });
   }
 
   /* ── Contact form: validate, then POST to data-form-endpoint. ── */
@@ -841,7 +801,7 @@
   }
 
   /* ── Scroll sync. Lenis emits on the same frame it moves the window. ── */
-  const syncScroll = () => { noteScrollHold(); onNav(); onRows(); onParallax(); onTimeline(); };
+  const syncScroll = () => { noteScrollHold(); onNav(); onRows(); onParallax(); };
   let ticking = false;
   const onNativeScroll = () => {
     if (ticking) return;
