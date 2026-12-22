@@ -454,40 +454,40 @@
   /* ── Platform operating model: wrapped autoplay loop ── */
   const pillCopy = {
     workspaces: {
-      workspace: 'Meetings, agendas, and committee work stay in one governed environment rather than scattered files.',
-      access: 'Trustees, officers, and committee members each see the meetings and actions their role requires.',
-      audit: 'Approvals and committee actions stay on the record after the meeting.',
-      source: 'Agenda items point back to the materials and decisions they rest on.'
+      workspace: 'Committee work in one place',
+      access: 'Role-scoped meeting views',
+      audit: 'Approvals stay on record',
+      source: 'Agendas linked to materials'
     },
     package: {
-      workspace: 'Materials from internal and service-provider sources land in one governed workspace.',
-      access: 'Meeting-ready materials publish to the roles that should receive them.',
-      audit: 'Validated package items remain on the record after they are published.',
-      source: 'Each published item traces to the source document that entered intake.'
+      workspace: 'Provider intake, one workspace',
+      access: 'Publish to intended roles',
+      audit: 'Published items stay recorded',
+      source: 'Each item traces to source'
     },
     oversight: {
-      workspace: 'Fund, adviser, and service-provider views sit in the same secure environment as the board book.',
-      access: 'Fund-level and adviser-level views follow the role of the person reviewing.',
-      audit: 'Adviser and fund reviews keep a record of what was considered.',
-      source: 'Contract, fee, and peer context traces to the adviser response and source files.'
+      workspace: 'Fund views in one environment',
+      access: 'Views follow the reviewer role',
+      audit: 'Reviews keep a considered record',
+      source: 'Fees trace to adviser files'
     },
     document: {
-      workspace: 'Search, summaries, and annotations stay inside the governed workspace.',
-      access: 'The reading assistant is customizable for every board member as a preparation companion.',
-      audit: 'Summaries and comparisons remain linked to the review that produced them.',
-      source: 'Summaries, comparisons, and exceptions point to the passage, version, and document.'
+      workspace: 'Reading stays in workspace',
+      access: 'Assistant per board member',
+      audit: 'Summaries stay with the review',
+      source: 'Notes point to the passage'
     },
     exceptions: {
-      workspace: 'Changes, owners, and resolution evidence remain in the same controlled space.',
-      access: 'Owners and escalations follow the role assigned to the issue.',
-      audit: 'Assigned actions and evidence of resolution stay together.',
-      source: 'Each finding stays linked to the source that surfaced it.'
+      workspace: 'Findings stay in one space',
+      access: 'Owners follow assigned role',
+      audit: 'Actions and evidence together',
+      source: 'Findings stay source-linked'
     },
     insights: {
-      workspace: 'Dashboards and briefings are produced inside the governed environment.',
-      access: 'Role-based dashboards and board-ready briefings match the reader.',
-      audit: 'Recurring reports and exported records support defensible oversight.',
-      source: 'Briefings cite the underlying documents rather than a disconnected recap.'
+      workspace: 'Briefings stay governed',
+      access: 'Dashboards match the reader',
+      audit: 'Reports support the record',
+      source: 'Briefings cite source documents'
     }
   };
   const stagePrimary = { connect: 'package', orchestrate: 'oversight', understand: 'document', evidence: 'exceptions' };
@@ -497,16 +497,40 @@
     understand: ['document', 'insights'],
     evidence: ['exceptions', 'insights']
   };
-  const stageNames = { connect: 'Connect', orchestrate: 'Orchestrate', understand: 'Understand', evidence: 'Evidence' };
   const op = $('[data-opmodel]');
   if (op) {
     const stages = $$('[data-stage]', op);
     const caps = $$('[data-cap]', op);
     const pills = $$('[data-pill]', op);
-    const status = $('[data-op-status]', op);
+    const fill = $('[data-stage-fill]', op);
+    const trustbar = $('[data-op-pills]', op);
+    const drawer = $('[data-drawer]', op);
     const order = ['connect', 'orchestrate', 'understand', 'evidence'];
-    let stage = 'connect', cap = 'package', paused = false, inView = false, timer = 0, resumeT = 0;
-    const paint = () => {
+    let stage = 'connect', cap = 'package', lastCap = '', paused = false, inView = false, timer = 0, resumeT = 0, swapT = 0;
+    const closeDrawer = () => {
+      if (!drawer) return;
+      $$('.drawer__acc', drawer).forEach(acc => {
+        acc.classList.remove('is-open');
+        const btn = $('.drawer__btn', acc), body = $('.drawer__body', acc);
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (body) body.hidden = true;
+      });
+    };
+    const showDrawer = id => {
+      if (!drawer) return;
+      $$('[data-drawer-panel]', drawer).forEach(panel => {
+        panel.hidden = panel.dataset.drawerPanel !== id;
+      });
+      closeDrawer();
+    };
+    const paintNotes = () => {
+      const copy = pillCopy[cap] || pillCopy.package;
+      pills.forEach(li => {
+        const el = $('[data-pill-copy]', li);
+        if (el) el.textContent = copy[li.dataset.pill] || '';
+      });
+    };
+    const paint = (animateNotes) => {
       op.dataset.activeStage = stage;
       op.classList.toggle('is-paused', paused || RM);
       stages.forEach(btn => {
@@ -514,23 +538,25 @@
         btn.classList.toggle('is-on', on);
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+      if (fill) fill.style.width = (((order.indexOf(stage) + 1) / order.length) * 100) + '%';
       const related = stageCaps[stage] || [];
       caps.forEach(btn => {
         const linked = related.includes(btn.dataset.cap);
         btn.classList.toggle('is-linked', linked);
         btn.classList.toggle('is-on', btn.dataset.cap === cap);
       });
-      const copy = pillCopy[cap] || pillCopy.package;
-      pills.forEach(li => {
-        const el = $('[data-pill-copy]', li);
-        if (el) el.textContent = copy[li.dataset.pill] || '';
-      });
-      if (status) status.textContent = (paused || RM ? 'Paused · ' : 'Auto-playing · ') + (stageNames[stage] || '');
+      if (cap !== lastCap) { showDrawer(cap); lastCap = cap; }
+      if (animateNotes && trustbar && !RM) {
+        trustbar.classList.add('is-swap');
+        clearTimeout(swapT);
+        swapT = setTimeout(() => { paintNotes(); trustbar.classList.remove('is-swap'); }, 180);
+      } else paintNotes();
     };
     const setStage = (next, nextCap) => {
+      const changed = cap !== (nextCap || stagePrimary[next]);
       stage = next;
       cap = nextCap || stagePrimary[stage];
-      paint();
+      paint(changed);
     };
     const stop = () => { clearTimeout(timer); timer = 0; };
     const arm = () => {
@@ -540,12 +566,12 @@
         const i = order.indexOf(stage);
         setStage(order[(i + 1) % order.length]);
         arm();
-      }, 3400);
+      }, 3800);
     };
-    const pause = () => { paused = true; stop(); paint(); };
+    const pause = () => { paused = true; stop(); paint(false); };
     const resumeSoon = () => {
       clearTimeout(resumeT);
-      resumeT = setTimeout(() => { paused = false; paint(); arm(); }, 700);
+      resumeT = setTimeout(() => { paused = false; paint(false); arm(); }, 700);
     };
     stages.forEach(btn => {
       const inspect = () => { pause(); setStage(btn.dataset.stage); };
@@ -563,58 +589,37 @@
       btn.addEventListener('focus', inspect);
       btn.addEventListener('click', inspect);
     });
+    if (drawer) {
+      $$('.drawer__acc', drawer).forEach(acc => {
+        const btn = $('.drawer__btn', acc);
+        const body = $('.drawer__body', acc);
+        if (!btn || !body) return;
+        btn.addEventListener('click', () => {
+          pause();
+          const open = btn.getAttribute('aria-expanded') !== 'true';
+          closeDrawer();
+          if (!open) return;
+          btn.setAttribute('aria-expanded', 'true');
+          acc.classList.add('is-open');
+          body.hidden = false;
+        });
+      });
+    }
     op.addEventListener('mouseleave', resumeSoon);
     op.addEventListener('focusout', e => { if (!op.contains(e.relatedTarget)) resumeSoon(); });
-    paint();
+    paint(false);
     new IntersectionObserver(([e]) => {
       inView = e.isIntersecting;
       if (inView) arm(); else stop();
-    }, { threshold: .28 }).observe(op);
+    }, { threshold: .22 }).observe(op);
     d.addEventListener('visibilitychange', () => { if (d.hidden) stop(); else if (inView) arm(); });
   }
-
-  /* ── Explore capability tabs + unique expanders ── */
-  $$('[data-explore]').forEach(root => {
-    const tabs = $$('[role=tab]', root);
-    const panels = tabs.map(t => d.getElementById(t.getAttribute('aria-controls')));
-    const show = i => {
-      tabs.forEach((t, n) => {
-        const on = n === i;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        if (panels[n]) panels[n].hidden = !on;
-      });
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(i));
-      t.addEventListener('keydown', e => {
-        const dir = { ArrowRight: 1, ArrowLeft: -1, Home: 'home', End: 'end' }[e.key];
-        if (dir == null) return;
-        e.preventDefault();
-        const n = dir === 'home' ? 0 : dir === 'end' ? tabs.length - 1 : (i + dir + tabs.length) % tabs.length;
-        show(n); tabs[n].focus();
-      });
-    });
-    $$('.explore__acc', root).forEach(acc => {
-      const btn = $('.explore__btn', acc);
-      const body = $('.explore__body', acc);
-      if (!btn || !body) return;
-      btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        acc.classList.toggle('is-open', open);
-        body.hidden = !open;
-      });
-    });
-    show(Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true')));
-  });
 
   /* ── AI map progressive disclosure ── */
   const pyramid = $('[data-pyramid]');
   if (pyramid) {
     const tip = $('[data-ai-tip]', pyramid);
     const nodes = $$('[data-ai-node]', pyramid);
-    const kEl = $('[data-ai-tip-k]', pyramid);
     const tEl = $('[data-ai-tip-title]', pyramid);
     const cEl = $('[data-ai-tip-copy]', pyramid);
     const link = $('[data-ai-tip-link]', pyramid);
@@ -624,7 +629,6 @@
     const show = node => {
       if (!tip) return;
       nodes.forEach(n => n.classList.toggle('is-on', n === node));
-      if (kEl) kEl.textContent = decode(node.dataset.aiK);
       if (tEl) tEl.textContent = decode(node.dataset.aiTitle);
       if (cEl) cEl.textContent = decode(node.dataset.aiCopy);
       if (link) {
@@ -663,11 +667,16 @@
     const place = item => {
       const r = item.getBoundingClientRect();
       const pw = meetPop.offsetWidth, ph = meetPop.offsetHeight;
-      let left = r.left;
-      let top = r.bottom + 8;
+      let left = r.right + 12;
+      let top = r.top;
+      if (left + pw > innerWidth - 12) {
+        left = r.left;
+        top = r.bottom + 8;
+        if (top + ph > innerHeight - 12) top = r.top - ph - 8;
+      }
       if (left + pw > innerWidth - 12) left = innerWidth - pw - 12;
       if (left < 12) left = 12;
-      if (top + ph > innerHeight - 12) top = r.top - ph - 8;
+      if (top + ph > innerHeight - 12) top = innerHeight - ph - 12;
       if (top < 12) top = 12;
       meetPop.style.left = left + 'px';
       meetPop.style.top = top + 'px';
@@ -675,7 +684,6 @@
     const show = item => {
       $('[data-meet-problem]', meetPop).textContent = item.dataset.problem || '';
       $('[data-meet-kpi]', meetPop).textContent = item.dataset.kpi || '';
-      $('[data-meet-kpi-copy]', meetPop).textContent = item.dataset.kpiCopy || '';
       items.forEach(n => n.classList.toggle('is-on', n === item));
       meetPop.hidden = false;
       place(item);

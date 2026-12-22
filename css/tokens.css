@@ -37,11 +37,11 @@
   --white:#ffffff;
 
   /* ── Page mesh gradient (lighter pastels; ink AAA, soft AA+) ── */
-  --mesh-mint:#d4f0eb;
-  --mesh-sky:#cfe8f6;
-  --mesh-sage:#e4f0d4;
-  --mesh-lilac:#e6e2f5;
-  --mesh-base:#eef5f3;
+  --mesh-mint:#f3eee4;
+  --mesh-sky:#eef3f6;
+  --mesh-sage:#f6f1e8;
+  --mesh-lilac:#f4efe6;
+  --mesh-base:#f6f1e8;
 
   /* ── Infographic accents (editorial, section-scoped) ── */
   --teal:#0f9d8a;
@@ -56,7 +56,7 @@
   --navy-band-2:#132a54;
 
   /* ── Semantic ── */
-  --bg:var(--mesh-base);
+  --bg:#f6f1e8;
   --surface:var(--white);
   --ink:var(--navy-700);     /* deepest navy for max contrast on mesh */
   --ink-soft:var(--gray-400);
@@ -97,7 +97,7 @@
   --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-5:1.5rem;
   --sp-6:2rem; --sp-7:3rem; --sp-8:4rem; --sp-9:6rem; --sp-10:8rem; --sp-11:10rem;
   --gutter:clamp(1.25rem,.6rem + 2.6vw,2.5rem);
-  --section-y:clamp(5rem,3rem + 7vw,10rem);
+  --section-y:clamp(5rem,9vw,8.5rem);
   --maxw:90rem;
 
   /* ── Radii ── */
