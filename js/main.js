@@ -600,6 +600,93 @@
     }
   }
 
+  /* ── Contact form: validate, then POST to data-form-endpoint. ── */
+  const contactForm = $('[data-contact-form]');
+  if (contactForm) {
+    const status = $('[data-form-status]', contactForm);
+    const submitBtn = $('button[type="submit"]', contactForm);
+    const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const fields = [
+      { id: 'cf-name', err: 'cf-name-err', test: v => v.trim().length >= 2, msg: 'Enter your name.' },
+      { id: 'cf-email', err: 'cf-email-err', test: v => emailOk(v.trim()), msg: 'Enter a valid work email.' },
+      { id: 'cf-org', err: 'cf-org-err', test: v => v.trim().length >= 2, msg: 'Enter the organization or trust.' },
+      { id: 'cf-type', err: 'cf-type-err', test: v => v.trim().length > 0, msg: 'Select an enquiry type.' },
+      { id: 'cf-message', err: 'cf-message-err', test: v => v.trim().length >= 10, msg: 'Enter a message of at least 10 characters.' }
+    ];
+    const setFieldState = (field, ok, message) => {
+      const input = d.getElementById(field.id);
+      const err = d.getElementById(field.err);
+      if (!input || !err) return;
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      err.hidden = ok;
+      err.textContent = ok ? '' : message;
+    };
+    const validate = () => {
+      let firstBad = null;
+      fields.forEach(field => {
+        const input = d.getElementById(field.id);
+        const ok = input ? field.test(input.value) : false;
+        setFieldState(field, ok, field.msg);
+        if (!ok && !firstBad) firstBad = input;
+      });
+      return firstBad;
+    };
+    const setStatus = (text, kind) => {
+      if (!status) return;
+      status.textContent = text;
+      status.classList.toggle('is-ok', kind === 'ok');
+      status.classList.toggle('is-err', kind === 'err');
+    };
+    fields.forEach(field => {
+      const input = d.getElementById(field.id);
+      if (!input) return;
+      input.addEventListener('blur', () => setFieldState(field, field.test(input.value), field.msg));
+    });
+    contactForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const honey = $('[name="_honey"]', contactForm);
+      if (honey && honey.value) return;
+      const firstBad = validate();
+      if (firstBad) {
+        setStatus('Please correct the highlighted fields.', 'err');
+        firstBad.focus();
+        return;
+      }
+      const endpoint = (contactForm.getAttribute('data-form-endpoint') || '').trim();
+      if (!endpoint) {
+        setStatus('The form is not connected yet. Please call +1 415-935-0474.', 'err');
+        return;
+      }
+      const payload = {
+        name: $('#cf-name').value.trim(),
+        email: $('#cf-email').value.trim(),
+        organization: $('#cf-org').value.trim(),
+        enquiry_type: $('#cf-type').value,
+        message: $('#cf-message').value.trim(),
+        _subject: 'FundTrustIQ website enquiry',
+        _template: 'table',
+        _captcha: 'false'
+      };
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus('Sending…', '');
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('submit-failed');
+        contactForm.reset();
+        fields.forEach(field => setFieldState(field, true, ''));
+        setStatus('Thank you. Your enquiry was sent. We will follow up shortly.', 'ok');
+      } catch {
+        setStatus('The enquiry could not be sent. Please try again or call +1 415-935-0474.', 'err');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
   /* ── Scroll sync. Lenis emits on the same frame it moves the window. ── */
   const syncScroll = () => { noteScrollHold(); onNav(); onRows(); onParallax(); onTimeline(); };
   let ticking = false;

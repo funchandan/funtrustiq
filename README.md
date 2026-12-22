@@ -45,6 +45,29 @@ Stylesheets, scripts, fonts, images, the favicon, and in-page links use relative
 
 Wheel scrolling uses a light inertia curve (vendored Lenis). In-page links ease to the target and keep the sticky nav clear via `scroll-padding-top`. The smooth scroll is not started when `prefers-reduced-motion` is set, or when the primary pointer is coarse; those visits keep native scrolling.
 
+## Contact form
+
+The `#contact` section uses an on-page form. Visible copy, the header, and the footer do not publish an email address. Demo requests, 30-day guided evaluation requests, and general enquiries all go through that form. The Google Voice number `+1 415-935-0474` stays on the contact section and in the footer.
+
+The form posts JSON to the URL on `data-form-endpoint`. On GitHub Pages the default endpoint is FormSubmit, which delivers the enquiry to the FundTrustIQ inbox without putting that address in the page copy:
+
+```
+https://formsubmit.co/ajax/hello@fundtrustiq.com
+```
+
+The first live submission can trigger a one-time FormSubmit confirmation to that inbox. After confirmation, later submissions arrive as ordinary messages. Client-side checks cover name, work email, organization / trust, enquiry type, and message, and the form reports status in an `aria-live` region.
+
+### Hosting cutover (WordPress or DigitalOcean)
+
+Keep the same field names (`name`, `email`, `organization`, `enquiry_type`, `message`). Point `data-form-endpoint` on the `#contact` form at the handler for the new host:
+
+- **WordPress:** a form plugin or custom REST route that accepts `POST` JSON (or change `js/main.js` to `FormData` if the plugin expects multipart) and emails the enquiry.
+- **DigitalOcean / any static host with a small backend:** a single HTTPS endpoint that accepts the same JSON body and sends mail.
+
+Leave `data-form-endpoint` empty only while a host has no handler. The page then asks the visitor to call `+1 415-935-0474` instead of failing silently.
+
+All asset, script, and style URLs stay relative, so the site still works under GitHub Pages `/funtrustiq/` and at a domain root.
+
 ## Deploy
 
 Pushes to `main` publish the repository root with GitHub Actions (`.github/workflows/pages.yml`). The workflow sets `enablement: true` so Actions tries to turn GitHub Pages on. The default `GITHUB_TOKEN` cannot enable Pages on a repository that has never had it, so after the first merge open **Settings → Pages** and set **Source** to **GitHub Actions** if the deploy workflow reports that Pages is not enabled, then re-run the workflow.
