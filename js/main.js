@@ -255,50 +255,69 @@
     });
   };
 
-  /* ── Brand-blue glow: trails the cursor and shifts hue through Platform and AI Map ── */
+  /* ── Brand-blue glow: trails the cursor and shifts hue with scroll.
+     Light sections use the page orb. Navy sections host an inner orb
+     above #071530 and behind content. ── */
   const glow = $('[data-glow]');
   const glowOrb = glow ? $('.page-glow__orb', glow) : null;
-  const glowStart = $('#modules');
-  const glowEnd = $('#ai');
+  const darkGlows = $$('.section-glow');
+  const darkOrbs = darkGlows.map(layer => $('.page-glow__orb', layer));
   let glowX = innerWidth * .62, glowY = innerHeight * .38, glowTX = glowX, glowTY = glowY;
   let glowR = 88, glowG = 188, glowB = 235, glowTR = glowR, glowTG = glowG, glowTB = glowB;
+  let glowDR = 88, glowDG = 188, glowDB = 235, glowTDR = glowDR, glowTDG = glowDG, glowTDB = glowDB;
   let glowRaf = 0;
   const mix = (a, b, t) => a + (b - a) * t;
   /* Darker brand stops are lifted toward white so #00609e links stay AA on the cream canvas. */
   const liftGlow = (r, g, b) => {
     const luma = .2126 * r + .7152 * g + .0722 * b;
-    const lift = clamp((168 - luma) / 210, 0, .46);
+    const lift = clamp((176 - luma) / 190, 0, .62);
     return [r + (255 - r) * lift, g + (255 - g) * lift, b + (255 - b) * lift];
   };
-  const glowHue = () => {
-    if (!glowStart || !glowEnd) return;
-    const a = glowStart.getBoundingClientRect();
-    const b = glowEnd.getBoundingClientRect();
-    const t = clamp((innerHeight * .42 - a.top) / Math.max(1, b.bottom - a.top), 0, 1);
-    const stops = [[88, 188, 235], [0, 96, 158], [31, 57, 109]];
+  const sampleStops = (stops, t) => {
     const scaled = t * (stops.length - 1);
     const i = Math.min(stops.length - 2, Math.floor(scaled));
     const f = scaled - i;
-    const lifted = liftGlow(
+    return [
       mix(stops[i][0], stops[i + 1][0], f),
       mix(stops[i][1], stops[i + 1][1], f),
       mix(stops[i][2], stops[i + 1][2], f)
-    );
-    glowTR = lifted[0]; glowTG = lifted[1]; glowTB = lifted[2];
+    ];
+  };
+  const glowHue = () => {
+    const max = Math.max(1, d.documentElement.scrollHeight - innerHeight);
+    const t = clamp(scrollY / max, 0, 1);
+    const light = liftGlow(...sampleStops([[88, 188, 235], [46, 132, 196], [0, 96, 158]], t));
+    glowTR = light[0]; glowTG = light[1]; glowTB = light[2];
+    const dark = sampleStops([[88, 188, 235], [64, 176, 232], [47, 122, 214]], t);
+    glowTDR = dark[0]; glowTDG = dark[1]; glowTDB = dark[2];
   };
   const paintGlow = () => {
     glowRaf = 0;
     if (!glowOrb || RM) return;
-    glowX += (glowTX - glowX) * .12;
-    glowY += (glowTY - glowY) * .12;
+    glowX += (glowTX - glowX) * .14;
+    glowY += (glowTY - glowY) * .14;
     glowR += (glowTR - glowR) * .08;
     glowG += (glowTG - glowG) * .08;
     glowB += (glowTB - glowB) * .08;
+    glowDR += (glowTDR - glowDR) * .08;
+    glowDG += (glowTDG - glowDG) * .08;
+    glowDB += (glowTDB - glowDB) * .08;
+    const lightRgb = `${glowR.toFixed(0)},${glowG.toFixed(0)},${glowB.toFixed(0)}`;
+    const darkRgb = `${glowDR.toFixed(0)},${glowDG.toFixed(0)},${glowDB.toFixed(0)}`;
     glowOrb.style.setProperty('--gx', glowX.toFixed(1) + 'px');
     glowOrb.style.setProperty('--gy', glowY.toFixed(1) + 'px');
-    glowOrb.style.setProperty('--glow-rgb', `${glowR.toFixed(0)},${glowG.toFixed(0)},${glowB.toFixed(0)}`);
+    glowOrb.style.setProperty('--glow-rgb', lightRgb);
+    darkGlows.forEach((layer, i) => {
+      const orb = darkOrbs[i], host = layer.parentElement;
+      if (!orb || !host) return;
+      const box = host.getBoundingClientRect();
+      orb.style.setProperty('--gx', (glowX - box.left).toFixed(1) + 'px');
+      orb.style.setProperty('--gy', (glowY - box.top).toFixed(1) + 'px');
+      orb.style.setProperty('--glow-rgb-dark', darkRgb);
+    });
     const settled = Math.abs(glowTX - glowX) < .3 && Math.abs(glowTY - glowY) < .3
-      && Math.abs(glowTR - glowR) < .4 && Math.abs(glowTG - glowG) < .4 && Math.abs(glowTB - glowB) < .4;
+      && Math.abs(glowTR - glowR) < .4 && Math.abs(glowTG - glowG) < .4 && Math.abs(glowTB - glowB) < .4
+      && Math.abs(glowTDR - glowDR) < .4 && Math.abs(glowTDG - glowDG) < .4 && Math.abs(glowTDB - glowDB) < .4;
     if (!settled) glowRaf = requestAnimationFrame(paintGlow);
   };
   const kickGlow = () => { if (!glowRaf && glowOrb && !RM) glowRaf = requestAnimationFrame(paintGlow); };
@@ -310,213 +329,6 @@
     }, { passive: true });
   }
 
-  /* ── Product demo: 4 steps, loading phases, autoplay only while in view ── */
-  const STEP_MS = 7800;
-  const demo = $('[data-demo]');
-  if (demo) {
-    const tabs = $$('.demo__tabs [role="tab"]', demo);
-    const panels = tabs.map(t => d.getElementById(t.getAttribute('aria-controls')));
-    const autoBtn = $('[data-demo-auto]', demo);
-    const autoLabel = $('[data-demo-auto-label]', demo);
-    const os = $('[data-os]', demo);
-    let index = 0, playing = !RM, inView = false, token = 0, timers = [], autoT = 0;
-
-    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
-    const clearAuto = () => { clearTimeout(autoT); autoT = 0; };
-    const later = (ms, fn) => { timers.push(setTimeout(fn, ms)); };
-    const syncAutoBtn = () => {
-      if (!autoBtn) return;
-      autoBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      if (autoLabel) autoLabel.textContent = playing ? 'Autoplay on' : 'Autoplay off';
-    };
-    const restartBars = () => {
-      tabs.forEach(tab => {
-        const bar = $('.demo__bar', tab);
-        if (!bar) return;
-        bar.style.transition = 'none';
-        bar.style.transform = 'scaleX(0)';
-      });
-      if (!playing || RM || !inView) return;
-      const bar = $('.demo__bar', tabs[index]);
-      if (!bar) return;
-      requestAnimationFrame(() => {
-        bar.style.transition = `transform ${STEP_MS}ms linear`;
-        bar.style.transform = 'scaleX(1)';
-      });
-    };
-    const arm = () => {
-      clearAuto();
-      if (!playing || !inView || RM || d.hidden) return;
-      autoT = setTimeout(() => show((index + 1) % tabs.length, { auto: true }), STEP_MS);
-    };
-    const userPause = () => {
-      if (!playing) return;
-      playing = false;
-      syncAutoBtn();
-      clearAuto();
-      restartBars();
-    };
-    const setPhase = (panel, phase) => {
-      panel.dataset.phase = phase;
-      panel.setAttribute('aria-busy', phase === 'ready' ? 'false' : 'true');
-      const meter = $('[role="progressbar"]', panel);
-      const vals = { load: 6, '1': 35, '2': 62, '3': 84, ready: 100 };
-      if (meter) meter.setAttribute('aria-valuenow', String(vals[phase] ?? 0));
-      if (phase === '2') runStream(panel);
-      if (phase === 'ready') {
-        const el = $('[data-stream]', panel);
-        if (el && el.dataset.full) el.textContent = el.dataset.full;
-      }
-    };
-    const runStream = panel => {
-      const el = $('[data-stream]', panel);
-      if (!el) return;
-      const full = el.dataset.full || (el.dataset.full = el.textContent.replace(/\s+/g, ' ').trim());
-      if (RM) { el.textContent = full; return; }
-      const words = full.split(' ');
-      const my = token;
-      el.textContent = '';
-      let i = 0;
-      const step = () => {
-        if (my !== token || panel.dataset.phase === 'ready') { el.textContent = full; return; }
-        el.textContent = words.slice(0, ++i).join(' ');
-        if (i < words.length) later(36, step);
-      };
-      step();
-    };
-    const evTabs = $$('[data-ev-tab]', demo);
-    const passage = $('#demo-passage', demo);
-    const findingSummary = $('#ev-finding-summary', demo);
-    const setPassage = open => {
-      if (!passage || !findingSummary) return;
-      passage.hidden = !open;
-      findingSummary.hidden = open;
-      const citeBtn = $('[data-cite]', demo);
-      if (citeBtn) citeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (!open) return;
-      passage.classList.remove('is-jumped');
-      void passage.offsetWidth;
-      passage.classList.add('is-jumped');
-      const scroller = passage.closest('.os__main');
-      if (scroller) scroller.scrollTop = 0;
-      passage.focus({ preventScroll: true });
-    };
-    const showEv = (panelId, focusTab) => {
-      setPassage(false);
-      evTabs.forEach(tab => {
-        const on = tab.getAttribute('aria-controls') === panelId;
-        tab.setAttribute('aria-selected', on ? 'true' : 'false');
-        tab.classList.toggle('is-on', on);
-        tab.tabIndex = on ? 0 : -1;
-        if (on && focusTab) tab.focus();
-      });
-      $$('[data-ev-panel]', demo).forEach(panel => { panel.hidden = panel.id !== panelId; });
-    };
-    evTabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => showEv(tab.getAttribute('aria-controls')));
-      tab.addEventListener('keydown', e => {
-        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        let n = null;
-        if (dir) n = (i + dir + evTabs.length) % evTabs.length;
-        else if (e.key === 'Home') n = 0;
-        else if (e.key === 'End') n = evTabs.length - 1;
-        if (n == null) return;
-        e.preventDefault();
-        showEv(evTabs[n].getAttribute('aria-controls'), true);
-      });
-    });
-    const show = i => {
-      index = i;
-      token++;
-      clearTimers();
-      if (panels[i] && panels[i].dataset.scene === 'evidence') showEv('ev-findings');
-      tabs.forEach((tab, n) => {
-        const on = n === i;
-        tab.setAttribute('aria-selected', on ? 'true' : 'false');
-        tab.tabIndex = on ? 0 : -1;
-        panels[n].hidden = !on;
-      });
-      const panel = panels[i];
-      const stream = $('[data-stream]', panel);
-      if (stream && !stream.dataset.full) stream.dataset.full = stream.textContent.replace(/\s+/g, ' ').trim();
-      if (RM) { setPhase(panel, 'ready'); }
-      else {
-        setPhase(panel, 'load');
-        const my = token;
-        [[280, '1'], [640, '2'], [980, '3'], [1320, 'ready']].forEach(([ms, phase]) => {
-          later(ms, () => { if (my !== token || !inView) return; setPhase(panel, phase); });
-        });
-      }
-      restartBars();
-      arm();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => { userPause(); show(i); });
-      tab.addEventListener('keydown', e => {
-        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        let n = null;
-        if (dir) n = (i + dir + tabs.length) % tabs.length;
-        else if (e.key === 'Home') n = 0;
-        else if (e.key === 'End') n = tabs.length - 1;
-        if (n == null) return;
-        e.preventDefault();
-        userPause();
-        show(n);
-        tabs[n].focus();
-      });
-    });
-    if (autoBtn) autoBtn.addEventListener('click', () => {
-      playing = !playing;
-      syncAutoBtn();
-      if (playing) { restartBars(); arm(); }
-      else { clearAuto(); restartBars(); }
-    });
-    if (os) {
-      os.addEventListener('pointerdown', () => userPause());
-      os.addEventListener('keydown', e => { if (e.key !== 'Tab') userPause(); });
-      os.addEventListener('click', e => {
-        const cite = e.target.closest('[data-cite]');
-        if (cite) {
-          if (!d.getElementById(cite.getAttribute('data-cite'))) return;
-          showEv('ev-findings');
-          setPassage(true);
-          return;
-        }
-        if (e.target.closest('[data-passage-close]')) {
-          setPassage(false);
-          const citeBtn = $('[data-cite]', demo);
-          if (citeBtn) citeBtn.focus({ preventScroll: true });
-          return;
-        }
-        const role = e.target.closest('[data-role]');
-        if (!role) return;
-        const scene = role.closest('.scene');
-        $$('[data-role]', scene).forEach(b => b.setAttribute('aria-pressed', b === role ? 'true' : 'false'));
-        $$('[data-role-panel]', scene).forEach(p => { p.hidden = p.getAttribute('data-role-panel') !== role.getAttribute('data-role'); });
-      });
-    }
-    syncAutoBtn();
-    setPhase(panels[0], RM ? 'ready' : 'load');
-    const setLive = on => {
-      const was = inView;
-      inView = on;
-      demo.classList.toggle('is-live', on);
-      if (!on) { clearTimers(); clearAuto(); return; }
-      if (!was) {
-        if (!RM && panels[index].dataset.phase !== 'ready') show(index);
-        else arm();
-      }
-    };
-    new IntersectionObserver(([e]) => setLive(e.isIntersecting && e.intersectionRatio >= 0.35), { threshold: [0, 0.35, 0.7] }).observe(os || demo);
-    document.addEventListener('visibilitychange', () => {
-      if (d.hidden) { clearTimers(); clearAuto(); }
-      else if (inView) {
-        if (!RM && panels[index].dataset.phase !== 'ready') show(index);
-        else arm();
-      }
-    });
-  }
-
   /* ── AI capability map ── */
   const AI_NODES = {
     o1: { k: 'Outcome', name: 'Faster pre-read', line: 'Briefings assemble around deltas, trends, and exceptions.' },
@@ -524,7 +336,7 @@
     o3: { k: 'Outcome', name: 'Better questions', line: 'Drafted trustee questions sit beside the source passage.' },
     o4: { k: 'Outcome', name: 'Defensible oversight', line: 'Source-linked decisions, actions, and audit-ready records.' },
     c1: { k: 'Committee', name: 'Board of Trustees', line: 'Board-book briefing, fund and adviser scan, annual compliance review.' },
-    c2: { k: 'Committee', name: 'Contract Committee, 15(c)', line: '15(c) response review, FUSE analysis, expense and peer comparison.', href: '#demo' },
+    c2: { k: 'Committee', name: 'Contract Committee, 15(c)', line: '15(c) response review, FUSE analysis, expense and peer comparison.', href: '#modules' },
     c3: { k: 'Committee', name: 'Regulatory Oversight', line: 'CCO report review, liquidity and derivatives monitoring, code-of-ethics scans.' },
     c4: { k: 'Committee', name: 'Audit Committee', line: 'Semiannual report, auditor presentation, financial-statement issue detection.' },
     c5: { k: 'Committee', name: 'Nominating & Governance', line: 'Meeting summary, section callouts, board effectiveness tracking.' },
