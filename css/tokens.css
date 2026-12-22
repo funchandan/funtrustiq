@@ -43,6 +43,18 @@
   --mesh-lilac:#e6e2f5;
   --mesh-base:#eef5f3;
 
+  /* ── Infographic accents (editorial, section-scoped) ── */
+  --teal:#0f9d8a;
+  --teal-bright:#14b8a6;
+  --amber:#e89b2d;
+  --amber-bright:#f59e0b;
+  --indigo:#4f46e5;
+  --periwinkle:#6366f1;
+  --porcelain:#f6f1e8;
+  --ice:#eef6fb;
+  --navy-band:#0b1f3f;
+  --navy-band-2:#132a54;
+
   /* ── Semantic ── */
   --bg:var(--mesh-base);
   --surface:var(--white);

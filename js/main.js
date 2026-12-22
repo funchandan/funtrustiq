@@ -600,24 +600,168 @@
     }
   }
 
+  /* ── Editorial infographics: orbit, flow, personas, AI pillars ── */
+  const capCopy = {
+    workspaces: ['Board & Committee Workspaces', 'Meetings, agendas, actions, approvals, and committee workspaces.'],
+    package: ['Board Package Automation', 'Collect, organize, validate, and publish meeting-ready materials.'],
+    oversight: ['Fund & Adviser Oversight', 'Fund-level, adviser-level, and service-provider views.'],
+    document: ['Document Intelligence', 'Search, summarize, compare versions, annotate, and trace sources.'],
+    exceptions: ['Exception & Action Management', 'Identify changes, assign owners, escalate issues, and evidence resolution.'],
+    insights: ['Governance Insights & Reporting', 'Role-based dashboards, recurring reports, and board-ready briefings.']
+  };
+  const stageCaps = {
+    connect: ['package', 'document'],
+    orchestrate: ['workspaces', 'oversight'],
+    understand: ['document', 'insights'],
+    evidence: ['exceptions', 'insights']
+  };
+  const orbit = $('[data-orbit]');
+  if (orbit) {
+    const nodes = $$('.orbit-node', orbit);
+    const title = $('[data-orbit-title]', orbit);
+    const copy = $('[data-orbit-copy]', orbit);
+    const spokes = $$('[data-spoke]', orbit);
+    const setCap = (id, syncExplorer) => {
+      const data = capCopy[id];
+      if (!data) return;
+      nodes.forEach(n => {
+        const on = n.dataset.cap === id;
+        n.classList.toggle('is-on', on);
+        n.classList.remove('is-dim');
+        n.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      spokes.forEach(s => s.classList.toggle('is-on', s.dataset.spoke === id));
+      if (title) title.textContent = data[0];
+      if (copy) copy.textContent = data[1];
+      if (syncExplorer) {
+        const tab = $(`.apps__pills [role=tab][aria-controls="app-p-${['workspaces','package','oversight','document','exceptions','insights'].indexOf(id) + 1}"]`);
+        if (tab) tab.click();
+      }
+    };
+    nodes.forEach((node, i) => {
+      node.addEventListener('mouseenter', () => setCap(node.dataset.cap, false));
+      node.addEventListener('focus', () => setCap(node.dataset.cap, false));
+      node.addEventListener('click', () => setCap(node.dataset.cap, true));
+      node.addEventListener('keydown', e => {
+        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!dir) return;
+        e.preventDefault();
+        const next = nodes[(i + dir + nodes.length) % nodes.length];
+        next.focus();
+        setCap(next.dataset.cap, false);
+      });
+    });
+    const flow = $('[data-flow]');
+    if (flow) {
+      const steps = $$('.flow-step', flow);
+      const setStage = stage => {
+        steps.forEach(s => {
+          const on = s.dataset.stage === stage;
+          s.classList.toggle('is-on', on);
+          s.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        const related = stageCaps[stage] || [];
+        nodes.forEach(n => n.classList.toggle('is-dim', related.length && !related.includes(n.dataset.cap)));
+        if (related[0]) setCap(related[0], false);
+        nodes.forEach(n => n.classList.toggle('is-dim', related.length && !related.includes(n.dataset.cap)));
+      };
+      steps.forEach(step => {
+        step.addEventListener('mouseenter', () => setStage(step.dataset.stage));
+        step.addEventListener('focus', () => setStage(step.dataset.stage));
+        step.addEventListener('click', () => setStage(step.dataset.stage));
+      });
+    }
+  }
+
+  const roleCopy = {
+    board: ['Board of Trustees', 'Fiduciary anchor. Fiduciary duties and ultimate decision-making authority remain with the human directors.'],
+    sponsor: ['Fund Sponsor', 'Named on the FundTrustIQ user map with the investment advisor and sub-advisor.'],
+    advisor: ['Investment Advisor', 'Prepares and submits materials the board reviews, including contract and fee context.'],
+    subadvisor: ['Sub-Advisor', 'Works alongside the investment advisor in the same governed workspace.'],
+    officers: ['Trust COO / CFO', 'Trust officers coordinating governance operations and reporting.'],
+    compliance: ['Compliance', 'Compliance oversight, including CCO reporting to the board.'],
+    legal: ['Legal', 'Counsel supporting contract, regulatory, and board process.'],
+    custodian: ['Custodian', 'Service partner in the fund operating ecosystem.'],
+    admin: ['Administrator', 'Service partner providing administration materials to the board process.'],
+    ta: ['Transfer Agent', 'Service partner in the fund operating ecosystem.'],
+    distributor: ['Distributor', 'Distribution partner supporting board-report submissions.'],
+    auditor: ['Auditor', 'Independent auditor presenting to the Audit Committee.']
+  };
+  const eco = $('[data-eco]');
+  if (eco) {
+    const nodes = $$('[data-role]', eco);
+    const title = $('[data-eco-title]', eco);
+    const copy = $('[data-eco-copy]', eco);
+    const spokes = $$('[data-spoke]', eco);
+    const setRole = id => {
+      const data = roleCopy[id];
+      if (!data) return;
+      nodes.forEach(n => {
+        const on = n.dataset.role === id;
+        n.classList.toggle('is-on', on);
+        n.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      spokes.forEach(s => s.classList.toggle('is-on', s.dataset.spoke === id || id === 'board'));
+      if (title) title.textContent = data[0];
+      if (copy) copy.textContent = data[1];
+    };
+    nodes.forEach((node, i) => {
+      node.addEventListener('mouseenter', () => setRole(node.dataset.role));
+      node.addEventListener('focus', () => setRole(node.dataset.role));
+      node.addEventListener('click', () => setRole(node.dataset.role));
+      node.addEventListener('keydown', e => {
+        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!dir) return;
+        e.preventDefault();
+        const next = nodes[(i + dir + nodes.length) % nodes.length];
+        next.focus();
+        setRole(next.dataset.role);
+      });
+    });
+  }
+
+  const pyramid = $('[data-pyramid]');
+  if (pyramid) {
+    const pillars = $$('.pillar', pyramid);
+    pillars.forEach(p => {
+      const activate = () => {
+        pillars.forEach(other => {
+          const on = other === p;
+          other.classList.toggle('is-on', on);
+          other.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      };
+      p.addEventListener('mouseenter', activate);
+      p.addEventListener('focus', activate);
+      p.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        activate();
+      });
+    });
+  }
+
   /* ── Contact form: validate, then POST to data-form-endpoint. ── */
   const contactForm = $('[data-contact-form]');
   if (contactForm) {
     const status = $('[data-form-status]', contactForm);
     const submitBtn = $('button[type="submit"]', contactForm);
     const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const typeValue = () => {
+      const checked = $('input[name="enquiry_type"]:checked', contactForm);
+      return checked ? checked.value : '';
+    };
     const fields = [
       { id: 'cf-name', err: 'cf-name-err', test: v => v.trim().length >= 2, msg: 'Enter your name.' },
       { id: 'cf-email', err: 'cf-email-err', test: v => emailOk(v.trim()), msg: 'Enter a valid work email.' },
       { id: 'cf-org', err: 'cf-org-err', test: v => v.trim().length >= 2, msg: 'Enter the organization or trust.' },
-      { id: 'cf-type', err: 'cf-type-err', test: v => v.trim().length > 0, msg: 'Select an enquiry type.' },
+      { id: 'cf-type', err: 'cf-type-err', test: () => typeValue().length > 0, msg: 'Select an enquiry type.', value: typeValue },
       { id: 'cf-message', err: 'cf-message-err', test: v => v.trim().length >= 10, msg: 'Enter a message of at least 10 characters.' }
     ];
     const setFieldState = (field, ok, message) => {
       const input = d.getElementById(field.id);
       const err = d.getElementById(field.err);
-      if (!input || !err) return;
-      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!err) return;
+      if (input) input.setAttribute('aria-invalid', ok ? 'false' : 'true');
       err.hidden = ok;
       err.textContent = ok ? '' : message;
     };
@@ -625,7 +769,8 @@
       let firstBad = null;
       fields.forEach(field => {
         const input = d.getElementById(field.id);
-        const ok = input ? field.test(input.value) : false;
+        const value = field.value ? field.value() : (input ? input.value : '');
+        const ok = field.test(value);
         setFieldState(field, ok, field.msg);
         if (!ok && !firstBad) firstBad = input;
       });
@@ -640,7 +785,15 @@
     fields.forEach(field => {
       const input = d.getElementById(field.id);
       if (!input) return;
-      input.addEventListener('blur', () => setFieldState(field, field.test(input.value), field.msg));
+      input.addEventListener('blur', () => {
+        const value = field.value ? field.value() : input.value;
+        setFieldState(field, field.test(value), field.msg);
+      });
+      if (field.id === 'cf-type') {
+        $$('input[name="enquiry_type"]', contactForm).forEach(radio => {
+          radio.addEventListener('change', () => setFieldState(field, field.test(typeValue()), field.msg));
+        });
+      }
     });
     contactForm.addEventListener('submit', async e => {
       e.preventDefault();
@@ -661,7 +814,7 @@
         name: $('#cf-name').value.trim(),
         email: $('#cf-email').value.trim(),
         organization: $('#cf-org').value.trim(),
-        enquiry_type: $('#cf-type').value,
+        enquiry_type: typeValue(),
         message: $('#cf-message').value.trim(),
         _subject: 'FundTrustIQ website enquiry',
         _template: 'table',

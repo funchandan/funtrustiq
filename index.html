@@ -10,8 +10,9 @@
 <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<link rel="stylesheet" href="css/tokens.css?v=17">
-<link rel="stylesheet" href="css/site.css?v=20">
+<link rel="stylesheet" href="css/tokens.css?v=18">
+<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="css/infographics.css?v=4">
 <link rel="stylesheet" href="css/lenis.css">
 </head>
 <body>
@@ -353,64 +354,101 @@
   </div>
 
   <div class="wrap">
-    <p class="plat__k reveal">Four trust foundations</p>
-    <ul class="band__grid plat__foundations">
-      <li class="reveal">
-        <h3>Secure Workspace</h3>
-        <p>Board materials, committee workflows, fund data, and oversight evidence live in one governed environment.</p>
-      </li>
-      <li class="reveal" style="--d:.06s">
-        <h3>Role-Based Access</h3>
-        <p>Trustees, officers, advisers, and fund-service partners each work from the view their role requires.</p>
-      </li>
-      <li class="reveal" style="--d:.12s">
-        <h3>Audit Trail</h3>
-        <p>Source-linked outputs, approvals, actions, and records stay together so a matter can be traced after the meeting.</p>
-      </li>
-      <li class="reveal" style="--d:.18s">
-        <h3>Source Traceability</h3>
-        <p>Summaries, comparisons, and exceptions point back to the passage, version, and document they came from.</p>
-      </li>
-    </ul>
+    <p class="ig-k reveal">Four trust foundations · six capabilities</p>
+    <div class="orbit reveal" data-orbit>
+      <div class="orbit__stage">
+        <svg class="orbit__svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="orbit-hub-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#58bceb" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#58bceb" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle class="orbit__hub-glow" cx="320" cy="320" r="168"/>
+          <circle class="orbit__ring" cx="320" cy="320" r="118"/>
+          <circle class="orbit__ring orbit__ring--dash" cx="320" cy="320" r="168"/>
+          <circle class="orbit__ring" cx="320" cy="320" r="248"/>
+          <g data-orbit-spokes>
+            <line class="orbit__spoke" data-spoke="workspaces" x1="320" y1="320" x2="320" y2="72"/>
+            <line class="orbit__spoke" data-spoke="package" x1="320" y1="320" x2="535" y2="196"/>
+            <line class="orbit__spoke" data-spoke="oversight" x1="320" y1="320" x2="535" y2="444"/>
+            <line class="orbit__spoke" data-spoke="document" x1="320" y1="320" x2="320" y2="568"/>
+            <line class="orbit__spoke" data-spoke="exceptions" x1="320" y1="320" x2="105" y2="444"/>
+            <line class="orbit__spoke" data-spoke="insights" x1="320" y1="320" x2="105" y2="196"/>
+          </g>
+        </svg>
+        <div class="orbit__foundations">
+          <img class="orbit__prism" src="assets/img/logo-mark.svg" alt="" width="120" height="104">
+          <span class="orbit__foundation orbit__foundation--n">Workspace</span>
+          <span class="orbit__foundation orbit__foundation--e">Access</span>
+          <span class="orbit__foundation orbit__foundation--s">Audit</span>
+          <span class="orbit__foundation orbit__foundation--w">Source</span>
+        </div>
+        <button type="button" class="orbit-node is-on" data-cap="workspaces" data-stage="orchestrate" style="--a:0deg;--c:#1f396d" aria-pressed="true" aria-label="Board and Committee Workspaces">
+          <span class="orbit-node__mark orbit-node__mark--circle" aria-hidden="true"></span>
+          <span class="orbit-node__label">Workspaces</span>
+        </button>
+        <button type="button" class="orbit-node" data-cap="package" data-stage="connect" style="--a:60deg;--c:#00609e" aria-pressed="false" aria-label="Board Package Automation">
+          <span class="orbit-node__mark orbit-node__mark--tri" aria-hidden="true"></span>
+          <span class="orbit-node__label">Packages</span>
+        </button>
+        <button type="button" class="orbit-node" data-cap="oversight" data-stage="orchestrate" style="--a:120deg;--c:#0f9d8a" aria-pressed="false" aria-label="Fund and Adviser Oversight">
+          <span class="orbit-node__mark orbit-node__mark--dia" aria-hidden="true"></span>
+          <span class="orbit-node__label">Oversight</span>
+        </button>
+        <button type="button" class="orbit-node" data-cap="document" data-stage="understand" style="--a:180deg;--c:#58bceb" aria-pressed="false" aria-label="Document Intelligence">
+          <span class="orbit-node__mark orbit-node__mark--circle" aria-hidden="true"></span>
+          <span class="orbit-node__label">Documents</span>
+        </button>
+        <button type="button" class="orbit-node" data-cap="exceptions" data-stage="evidence" style="--a:240deg;--c:#e89b2d" aria-pressed="false" aria-label="Exception and Action Management">
+          <span class="orbit-node__mark orbit-node__mark--tri" aria-hidden="true"></span>
+          <span class="orbit-node__label">Exceptions</span>
+        </button>
+        <button type="button" class="orbit-node" data-cap="insights" data-stage="evidence" style="--a:300deg;--c:#4f46e5" aria-pressed="false" aria-label="Governance Insights and Reporting">
+          <span class="orbit-node__mark orbit-node__mark--dia" aria-hidden="true"></span>
+          <span class="orbit-node__label">Insights</span>
+        </button>
+      </div>
+      <div class="orbit__caption" data-orbit-caption>
+        <p class="ig-k">Capability</p>
+        <h3 data-orbit-title>Board &amp; Committee Workspaces</h3>
+        <p data-orbit-copy>Meetings, agendas, actions, approvals, and committee workspaces.</p>
+        <div class="orbit__meta">
+          <span class="orbit__chip">Secure Workspace</span>
+          <span class="orbit__chip">Role-Based Access</span>
+          <span class="orbit__chip">Audit Trail</span>
+          <span class="orbit__chip">Source Traceability</span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="wrap plat__block">
-    <p class="plat__k reveal">How the platform operates</p>
-    <ol class="plat__flow" aria-label="Connect, Orchestrate, Understand, Evidence">
-      <li class="reveal">
-        <span class="plat__n">01</span>
+    <p class="ig-k reveal">How the platform operates</p>
+    <div class="flow-ribbon reveal" data-flow role="tablist" aria-label="Connect, Orchestrate, Understand, Evidence">
+      <button type="button" class="flow-step is-on" data-stage="connect" role="tab" aria-selected="true">
+        <span class="flow-step__geo" aria-hidden="true">01</span>
         <h3>Connect</h3>
         <p>Ingest, organize, validate, and route materials from internal and service-provider sources into one governed workspace.</p>
-      </li>
-      <li class="reveal" style="--d:.06s">
-        <span class="plat__n">02</span>
+      </button>
+      <button type="button" class="flow-step" data-stage="orchestrate" role="tab" aria-selected="false">
+        <span class="flow-step__geo" aria-hidden="true">02</span>
         <h3>Orchestrate</h3>
         <p>Integrate data and documents across Legal, Compliance, Custodian, and Distribution so board-report submissions do not create duplicate requests.</p>
-      </li>
-      <li class="reveal" style="--d:.12s">
-        <span class="plat__n">03</span>
+      </button>
+      <button type="button" class="flow-step" data-stage="understand" role="tab" aria-selected="false">
+        <span class="flow-step__geo" aria-hidden="true">03</span>
         <h3>Understand</h3>
         <p>AI summarizes, compares, detects change, and surfaces exceptions. A reading assistant for board members and partners.</p>
-      </li>
-      <li class="reveal" style="--d:.18s">
-        <span class="plat__n">04</span>
+      </button>
+      <button type="button" class="flow-step" data-stage="evidence" role="tab" aria-selected="false">
+        <span class="flow-step__geo" aria-hidden="true">04</span>
         <h3>Evidence</h3>
         <p>Preserve source-linked decisions, actions, controls, and audit-ready records.</p>
-      </li>
-    </ol>
-    <p class="band__note reveal">AI assists with review and preparation. Trustees retain independent judgment and final decision authority.</p>
-  </div>
-
-  <div class="wrap plat__block">
-    <p class="plat__k reveal">Six interconnected capabilities</p>
-    <ul class="plat__caps">
-      <li class="reveal"><h3>Board &amp; Committee Workspaces</h3><p>Meetings, agendas, actions, approvals, and committee workspaces.</p></li>
-      <li class="reveal" style="--d:.04s"><h3>Board Package Automation</h3><p>Collect, organize, validate, and publish meeting-ready materials.</p></li>
-      <li class="reveal" style="--d:.08s"><h3>Fund &amp; Adviser Oversight</h3><p>Fund-level, adviser-level, and service-provider views.</p></li>
-      <li class="reveal" style="--d:.12s"><h3>Document Intelligence</h3><p>Search, summarize, compare versions, annotate, and trace sources.</p></li>
-      <li class="reveal" style="--d:.16s"><h3>Exception &amp; Action Management</h3><p>Identify changes, assign owners, escalate issues, and evidence resolution.</p></li>
-      <li class="reveal" style="--d:.2s"><h3>Governance Insights &amp; Reporting</h3><p>Role-based dashboards, recurring reports, and board-ready briefings.</p></li>
-    </ul>
+      </button>
+    </div>
+    <p class="ig-note reveal">AI assists with review and preparation. Trustees retain independent judgment and final decision authority.</p>
+    <p class="ig-note orbit-hint">Select a marker on the crystal orbit to read each capability. The four foundations — Secure Workspace, Role-Based Access, Audit Trail, and Source Traceability — sit at the hub.</p>
   </div>
 
   <div class="wrap apps" data-apps>
@@ -615,7 +653,7 @@
 </section>
 
 <!-- ───────────── AI CAPABILITY MAP ───────────── -->
-<section class="band band--tint" id="ai" aria-labelledby="ai-h">
+<section class="band" id="ai" aria-labelledby="ai-h">
   <div class="wrap band__head">
     <div>
       <p class="eyebrow reveal">AI capability map</p>
@@ -624,64 +662,50 @@
     <p class="body reveal">AI skills built around the documents, decisions, committees, and evidence requirements unique to mutual fund and ETF boards. Not generic AI chat—purpose-built intelligence for 1940 Act fund-board oversight.</p>
   </div>
   <div class="wrap">
-    <p class="band__note reveal">The interactive 15(c) product demo is one example. Contract Committee 15(c) response review sits inside this three-layer map. <a class="link-u" href="#demo">Return to the demo</a>.</p>
-
-    <article class="ailayer reveal">
-      <header class="ailayer__head">
-        <p class="k">Foundation layer</p>
-        <h3>All documents, governance controls, and board-wide AI</h3>
-      </header>
-      <ul class="ailayer__grid">
-        <li><h4>Secure Document Intake</h4><p>Ingest, classify, index, and retain source materials.</p></li>
-        <li><h4>Reading &amp; Briefing Assistant</h4><p>Summaries, Q&amp;A, annotations, and meeting briefs.</p></li>
-        <li><h4>Change &amp; Delta Detection</h4><p>Compare periods, versions, responses, and exceptions.</p></li>
-        <li><h4>Evidence &amp; Audit Trail</h4><p>Source-linked outputs, approvals, actions, and records.</p></li>
-        <li><h4>Governance Copilot</h4><p>Role-aware assistance for trustees, officers, and advisers.</p></li>
-      </ul>
-    </article>
-
-    <article class="ailayer reveal">
-      <header class="ailayer__head">
-        <p class="k">Committee layer</p>
-        <h3>Specialized vertical skills by committee</h3>
-      </header>
-      <ul class="ailayer__committees">
-        <li>
-          <h4>Board of Trustees</h4>
-          <p>Board-book briefing · Fund/adviser scan · Annual compliance review</p>
-        </li>
-        <li>
-          <h4>Contract Committee</h4>
-          <p>15(c) response review · FUSE analysis · Expense and peer comparison</p>
-        </li>
-        <li>
-          <h4>Regulatory Oversight</h4>
-          <p>CCO report review · Liquidity and derivatives monitoring · Code-of-ethics, security scans</p>
-        </li>
-        <li>
-          <h4>Audit Committee</h4>
-          <p>Semiannual report · Auditor presentation · Financial-statement issue detection</p>
-        </li>
-        <li>
-          <h4>Nominating &amp; Governance</h4>
-          <p>Meeting summary · Section callouts · Board effectiveness and governance tracking</p>
-        </li>
-      </ul>
-    </article>
-
-    <article class="ailayer reveal">
-      <header class="ailayer__head">
-        <p class="k">Outcome layer</p>
+    <p class="ig-note reveal">The interactive 15(c) product demo is one example. Contract Committee 15(c) response review sits inside this three-layer map. <a class="link-u" href="#demo">Return to the demo</a>.</p>
+    <div class="pyramid reveal" data-pyramid>
+      <article class="pyramid__crown">
+        <p class="ig-k">Outcome layer</p>
         <h3>What trustees and management receive</h3>
-      </header>
-      <ul class="outcomes" aria-label="AI outcomes">
-        <li>Faster pre-read</li>
-        <li>Clearer exceptions</li>
-        <li>Better questions</li>
-        <li>Defensible oversight</li>
-      </ul>
-      <p class="band__note">AI prepares, compares, flags, and documents—trustees retain independent judgment and final decision authority.</p>
-    </article>
+        <ul class="pyramid__outcomes" aria-label="AI outcomes">
+          <li>Faster pre-read</li>
+          <li>Clearer exceptions</li>
+          <li>Better questions</li>
+          <li>Defensible oversight</li>
+        </ul>
+        <p class="pyramid__human">AI prepares, compares, flags, and documents—trustees retain independent judgment and final decision authority.</p>
+      </article>
+      <div class="pyramid__mid" role="list">
+        <button type="button" class="pillar pillar--navy is-on" data-pillar="trustees" aria-pressed="true">
+          <h3>Board of Trustees</h3>
+          <p>Board-book briefing · Fund/adviser scan · Annual compliance review</p>
+        </button>
+        <button type="button" class="pillar pillar--ocean" data-pillar="contract" aria-pressed="false">
+          <h3>Contract Committee — 15(c) &amp; FUSE</h3>
+          <p>15(c) response review · FUSE analysis · Expense and peer comparison. <a href="#demo">See the 15(c) demo</a>.</p>
+        </button>
+        <button type="button" class="pillar pillar--teal" data-pillar="regulatory" aria-pressed="false">
+          <h3>Regulatory Oversight</h3>
+          <p>CCO report review · Liquidity and derivatives monitoring · Code-of-ethics, security scans</p>
+        </button>
+        <button type="button" class="pillar pillar--indigo" data-pillar="audit" aria-pressed="false">
+          <h3>Audit Committee</h3>
+          <p>Semiannual report · Auditor presentation · Financial-statement issue detection</p>
+        </button>
+        <button type="button" class="pillar pillar--amber" data-pillar="nominating" aria-pressed="false">
+          <h3>Nominating &amp; Governance</h3>
+          <p>Meeting summary · Section callouts · Board effectiveness and governance tracking</p>
+        </button>
+      </div>
+      <div class="pyramid__flow" aria-hidden="true"></div>
+      <div class="pyramid__base">
+        <article class="bedrock"><h3>Secure Document Intake</h3><p>Ingest, classify, index, and retain source materials.</p></article>
+        <article class="bedrock"><h3>Reading &amp; Briefing Assistant</h3><p>Summaries, Q&amp;A, annotations, and meeting briefs.</p></article>
+        <article class="bedrock"><h3>Change &amp; Delta Detection</h3><p>Compare periods, versions, responses, and exceptions.</p></article>
+        <article class="bedrock"><h3>Evidence &amp; Audit Trail</h3><p>Source-linked outputs, approvals, actions, and records.</p></article>
+        <article class="bedrock"><h3>Governance Copilot</h3><p>Role-aware assistance for trustees, officers, and advisers.</p></article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -728,7 +752,7 @@
 </section>
 
 <!-- ───────────── SECURITY & TRUST ───────────── -->
-<section class="band" id="security" aria-labelledby="sec-h">
+<section class="trust-band" id="security" aria-labelledby="sec-h">
   <div class="wrap band__head">
     <div>
       <p class="eyebrow reveal">Security &amp; trust</p>
@@ -736,36 +760,41 @@
     </div>
     <p class="body reveal">Purpose-built for 1940 Act governance — not a generic portal for handing out documents. Oversight evidence stays in one place, with a role on it and a source behind it.</p>
   </div>
+  <div class="wrap trust reveal">
+    <div class="trust__art" aria-hidden="true">
+      <svg viewBox="0 0 360 360" focusable="false">
+        <circle cx="180" cy="180" r="158" fill="none" stroke="rgba(88,188,235,.28)" stroke-width="1.4"/>
+        <circle cx="180" cy="180" r="124" fill="none" stroke="rgba(20,184,166,.4)" stroke-width="1.6" stroke-dasharray="4 8"/>
+        <circle cx="180" cy="180" r="90" fill="none" stroke="rgba(232,155,45,.45)" stroke-width="1.6"/>
+        <polygon points="180,48 292,268 68,268" fill="#58bceb" opacity=".22"/>
+        <polygon points="180,78 262,248 98,248" fill="#14b8a6" opacity=".28"/>
+        <polygon points="180,108 232,228 128,228" fill="#e89b2d" opacity=".34"/>
+        <polygon points="180,78 180,248 98,248" fill="#ffffff" opacity=".08"/>
+        <circle cx="180" cy="180" r="18" fill="#58bceb"/>
+      </svg>
+    </div>
+    <div class="trust__calls">
+      <article class="trust-call trust-call--navy">
+        <span class="trust-call__geo trust-call__geo--circle" aria-hidden="true"></span>
+        <div><h3>Secure Workspace</h3><p>Board materials, committee workflows, fund data, and oversight evidence live in one governed environment.</p></div>
+      </article>
+      <article class="trust-call trust-call--ocean">
+        <span class="trust-call__geo trust-call__geo--tri" aria-hidden="true"></span>
+        <div><h3>Role-Based Access</h3><p>Trustees, officers, advisers, and fund-service partners each work from the view their role requires.</p></div>
+      </article>
+      <article class="trust-call trust-call--teal">
+        <span class="trust-call__geo trust-call__geo--dia" aria-hidden="true"></span>
+        <div><h3>Audit Trail</h3><p>Source-linked outputs, approvals, actions, and records stay together so a matter can be traced after the meeting.</p></div>
+      </article>
+      <article class="trust-call trust-call--gold">
+        <span class="trust-call__geo trust-call__geo--circle" aria-hidden="true"></span>
+        <div><h3>Source Traceability</h3><p>Summaries, comparisons, and exceptions point back to the passage, version, and document they came from.</p></div>
+      </article>
+      <p class="trust__human">Fiduciary duties and ultimate decision-making authority remain with the human directors.</p>
+    </div>
+  </div>
   <div class="wrap">
-    <ul class="band__grid">
-      <li class="reveal">
-        <h3>Secure workspace</h3>
-        <p>Board materials, committee workflows, fund data, and oversight evidence live in one governed environment.</p>
-      </li>
-      <li class="reveal" style="--d:.06s">
-        <h3>Role-based access</h3>
-        <p>Trustees, officers, advisers, and fund-service partners each work from the view their role requires.</p>
-      </li>
-      <li class="reveal" style="--d:.12s">
-        <h3>Audit trail</h3>
-        <p>Source-linked outputs, approvals, actions, and records stay together so a matter can be traced after the meeting.</p>
-      </li>
-      <li class="reveal" style="--d:.18s">
-        <h3>Source traceability</h3>
-        <p>Summaries, comparisons, and exceptions point back to the passage, version, and document they came from.</p>
-      </li>
-    </ul>
-    <ul class="band__grid band__grid--2 plat__trust">
-      <li class="reveal">
-        <h3>Human validation</h3>
-        <p>AI readings, exceptions, and drafted questions wait for a person to validate them before they are briefed.</p>
-      </li>
-      <li class="reveal" style="--d:.06s">
-        <h3>Fiduciary oversight</h3>
-        <p>Fiduciary duties and ultimate decision-making authority remain with the human directors. AI assists with review and preparation.</p>
-      </li>
-    </ul>
-    <p class="band__note reveal">All paid plans include the core governance platform, secure workspace, audit trail, and role-based access. AI prepares, compares, flags, and documents. Trustees retain independent judgment and final decision authority. These controls describe the platform design. They are not a claim of third-party certification.</p>
+    <p class="band__note reveal">Human validation sits in front of every AI reading: exceptions and drafted questions wait for a person before they are briefed. All paid plans include the core governance platform, secure workspace, audit trail, and role-based access. AI prepares, compares, flags, and documents. Trustees retain independent judgment and final decision authority. These controls describe the platform design. They are not a claim of third-party certification.</p>
   </div>
 </section>
 
@@ -843,7 +872,7 @@
 </section>
 
 <!-- ───────────── PERSONAS ───────────── -->
-<section class="band band--tint" id="personas" aria-labelledby="per-h">
+<section class="band" id="personas" aria-labelledby="per-h">
   <div class="wrap band__head">
     <div>
       <p class="eyebrow reveal">Who uses FundTrustIQ</p>
@@ -852,32 +881,51 @@
     <p class="body reveal">One workspace for the people who prepare, review, and oversee fund-board work — including the fund sponsor, investment advisor, and sub-advisor.</p>
   </div>
   <div class="wrap">
-    <div class="persona" aria-labelledby="per-h">
-      <p class="persona__hub">Board of Trustees</p>
-      <ul class="persona__ring persona__ring--officers">
-        <li>Trust COO/CFO</li>
-        <li>Compliance</li>
-        <li>Legal</li>
-        <li>Auditor</li>
-      </ul>
-      <ul class="persona__ring persona__ring--advisers">
-        <li>Fund Sponsor</li>
-        <li>Investment Advisor</li>
-        <li>Sub-Advisor</li>
-      </ul>
-      <ul class="persona__ring persona__ring--services">
-        <li>Custodian</li>
-        <li>Administrator</li>
-        <li>Transfer Agent</li>
-        <li>Distributor</li>
-      </ul>
+    <div class="eco reveal" data-eco>
+      <div class="eco__stage">
+        <svg class="eco__svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+          <circle class="eco__ring eco__ring--in" cx="320" cy="320" r="168"/>
+          <circle class="eco__ring eco__ring--out" cx="320" cy="320" r="258"/>
+          <g data-eco-spokes>
+            <line class="eco__spoke" data-spoke="sponsor" x1="320" y1="320" x2="320" y2="152"/>
+            <line class="eco__spoke" data-spoke="advisor" x1="320" y1="320" x2="466" y2="236"/>
+            <line class="eco__spoke" data-spoke="subadvisor" x1="320" y1="320" x2="466" y2="404"/>
+            <line class="eco__spoke" data-spoke="officers" x1="320" y1="320" x2="320" y2="488"/>
+            <line class="eco__spoke" data-spoke="compliance" x1="320" y1="320" x2="174" y2="404"/>
+            <line class="eco__spoke" data-spoke="legal" x1="320" y1="320" x2="174" y2="236"/>
+            <line class="eco__spoke" data-spoke="custodian" x1="320" y1="320" x2="320" y2="62"/>
+            <line class="eco__spoke" data-spoke="admin" x1="320" y1="320" x2="566" y2="186"/>
+            <line class="eco__spoke" data-spoke="ta" x1="320" y1="320" x2="566" y2="454"/>
+            <line class="eco__spoke" data-spoke="distributor" x1="320" y1="320" x2="320" y2="578"/>
+            <line class="eco__spoke" data-spoke="auditor" x1="320" y1="320" x2="74" y2="320"/>
+          </g>
+        </svg>
+        <button type="button" class="eco__nucleus" data-role="board" aria-pressed="true"><strong>Board of Trustees</strong></button>
+        <button type="button" class="eco-node eco-node--in eco-node--gold" data-role="sponsor" style="--a:-18deg;--c:#e89b2d" aria-pressed="false" aria-label="Fund Sponsor"><span class="eco-node__mark eco-node__mark--dia" aria-hidden="true"></span><span class="eco-node__label">Sponsor</span></button>
+        <button type="button" class="eco-node eco-node--in eco-node--gold" data-role="advisor" style="--a:42deg;--c:#e89b2d" aria-pressed="false" aria-label="Investment Advisor"><span class="eco-node__mark eco-node__mark--dia" aria-hidden="true"></span><span class="eco-node__label">Advisor</span></button>
+        <button type="button" class="eco-node eco-node--in eco-node--gold" data-role="subadvisor" style="--a:102deg;--c:#e89b2d" aria-pressed="false" aria-label="Sub-Advisor"><span class="eco-node__mark eco-node__mark--dia" aria-hidden="true"></span><span class="eco-node__label">Sub-Advisor</span></button>
+        <button type="button" class="eco-node eco-node--in" data-role="officers" style="--a:180deg;--c:#00609e" aria-pressed="false" aria-label="Trust COO / CFO"><span class="eco-node__mark eco-node__mark--circle" aria-hidden="true"></span><span class="eco-node__label">COO / CFO</span></button>
+        <button type="button" class="eco-node eco-node--in" data-role="compliance" style="--a:240deg;--c:#0f9d8a" aria-pressed="false"><span class="eco-node__mark eco-node__mark--tri" aria-hidden="true"></span><span class="eco-node__label">Compliance</span></button>
+        <button type="button" class="eco-node eco-node--in" data-role="legal" style="--a:300deg;--c:#00609e" aria-pressed="false"><span class="eco-node__mark eco-node__mark--circle" aria-hidden="true"></span><span class="eco-node__label">Legal</span></button>
+        <button type="button" class="eco-node eco-node--out" data-role="custodian" style="--a:0deg;--c:#58bceb" aria-pressed="false"><span class="eco-node__mark eco-node__mark--circle" aria-hidden="true"></span><span class="eco-node__label">Custodian</span></button>
+        <button type="button" class="eco-node eco-node--out" data-role="admin" style="--a:72deg;--c:#4f46e5" aria-pressed="false" aria-label="Administrator"><span class="eco-node__mark eco-node__mark--tri" aria-hidden="true"></span><span class="eco-node__label">Admin</span></button>
+        <button type="button" class="eco-node eco-node--out" data-role="ta" style="--a:144deg;--c:#14b8a6" aria-pressed="false" aria-label="Transfer Agent"><span class="eco-node__mark eco-node__mark--dia" aria-hidden="true"></span><span class="eco-node__label">Transfer</span></button>
+        <button type="button" class="eco-node eco-node--out" data-role="distributor" style="--a:216deg;--c:#58bceb" aria-pressed="false"><span class="eco-node__mark eco-node__mark--circle" aria-hidden="true"></span><span class="eco-node__label">Distributor</span></button>
+        <button type="button" class="eco-node eco-node--out" data-role="auditor" style="--a:288deg;--c:#6366f1" aria-pressed="false"><span class="eco-node__mark eco-node__mark--tri" aria-hidden="true"></span><span class="eco-node__label">Auditor</span></button>
+      </div>
+      <div class="eco__caption">
+        <p class="ig-k">Role</p>
+        <h3 data-eco-title>Board of Trustees</h3>
+        <p data-eco-copy>Fiduciary anchor. Fiduciary duties and ultimate decision-making authority remain with the human directors.</p>
+        <p class="ig-note eco-hint">Tap a marker to read the role. Gold diamonds are the fund sponsor, investment advisor, and sub-advisor.</p>
+        <div class="eco__legend">
+          <span><i class="is-circle" style="--c:#1f396d"></i> Board</span>
+          <span><i class="is-dia" style="--c:#e89b2d"></i> Sponsor, Advisor, Sub-Advisor</span>
+          <span><i class="is-tri" style="--c:#0f9d8a"></i> Trust officers</span>
+          <span><i class="is-circle" style="--c:#58bceb"></i> Service partners</span>
+        </div>
+      </div>
     </div>
-    <ul class="persona__legend">
-      <li><span>Board</span> Board of Trustees</li>
-      <li><span>Trust officers</span> Trust COO/CFO, Compliance, Legal, Auditor</li>
-      <li><span>Advisers</span> Fund Sponsor, Investment Advisor, Sub-Advisor</li>
-      <li><span>Service partners</span> Custodian, Administrator, Transfer Agent, Distributor</li>
-    </ul>
   </div>
 </section>
 
@@ -888,24 +936,38 @@
       <p class="eyebrow reveal">Meetings</p>
       <h2 id="meet-h" class="h2 reveal">Typical collaboration of the board</h2>
     </div>
-    <p class="body reveal">Board and committee meeting types the platform is built to support. This is a typical, not exhaustive, list.</p>
+    <p class="body reveal">Board and committee meeting types the platform is built to support. Typical collaboration of the board — representative, not exhaustive.</p>
   </div>
-  <div class="wrap">
-    <ul class="meet-types chips" data-chips>
-      <li>Board Meeting</li>
-      <li>Board Meeting (Special)</li>
-      <li>Executive Committee</li>
-      <li>Compensation Committee</li>
-      <li>Contract Committee</li>
-      <li>Nominating &amp; Governance Committee</li>
-      <li>Regulatory Oversight Committee</li>
-      <li>Risk &amp; Compliance Committee</li>
-      <li>Valuation Committee</li>
-      <li>Audit Committee</li>
-      <li>CCO/CFO/COO Report</li>
-      <li>Legal Regulatory Report</li>
-    </ul>
-    <p class="band__note reveal">Typical, not exhaustive. Fiduciary duties and ultimate decision-making authority remain with the human directors.</p>
+  <div class="wrap meet-tax reveal">
+    <p class="meet-tax__rep">Typical collaboration of the board — representative, not exhaustive</p>
+    <p class="meet-tax__fiduciary">Fiduciary duties and ultimate decision-making authority remain with the human directors.</p>
+    <div class="meet-tier meet-tier--board">
+      <div class="meet-tier__head"><span class="meet-tier__geo meet-tier__geo--circle" aria-hidden="true"></span><h3>Full Board</h3></div>
+      <div class="meet-tier__row">
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--circle" aria-hidden="true"></span><div><strong>Board Meeting</strong><span>Full board</span></div></div>
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--circle" aria-hidden="true"></span><div><strong>Board Meeting (Special)</strong><span>Full board</span></div></div>
+      </div>
+    </div>
+    <div class="meet-tier meet-tier--core">
+      <div class="meet-tier__head"><span class="meet-tier__geo meet-tier__geo--tri" aria-hidden="true"></span><h3>Core Committees</h3></div>
+      <div class="meet-tier__row">
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--tri" aria-hidden="true"></span><div><strong>Executive Committee</strong><span>Core committee</span></div></div>
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--tri" aria-hidden="true"></span><div><strong>Compensation Committee</strong><span>Core committee</span></div></div>
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--tri" aria-hidden="true"></span><div><strong>Contract Committee</strong><span>Core committee</span></div></div>
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--tri" aria-hidden="true"></span><div><strong>Nominating &amp; Governance Committee</strong><span>Core committee</span></div></div>
+      </div>
+    </div>
+    <div class="meet-tier meet-tier--over">
+      <div class="meet-tier__head"><span class="meet-tier__geo meet-tier__geo--dia" aria-hidden="true"></span><h3>Oversight &amp; Reporting</h3></div>
+      <div class="meet-tier__row">
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span><div><strong>Regulatory Oversight Committee</strong><span>Oversight</span></div></div>
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span><div><strong>Risk &amp; Compliance Committee</strong><span>Oversight</span></div></div>
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span><div><strong>Valuation Committee</strong><span>Oversight</span></div></div>
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span><div><strong>Audit Committee</strong><span>Oversight</span></div></div>
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span><div><strong>CCO/CFO/COO Report</strong><span>Reporting</span></div></div>
+        <div class="meet-item"><span class="meet-item__geo meet-item__geo--dia" aria-hidden="true"></span><div><strong>Legal Regulatory Report</strong><span>Reporting</span></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -922,53 +984,75 @@
 <!-- ───────────── CONTACT ───────────── -->
 <section class="final" id="contact" aria-labelledby="cta-h">
   <div class="final__art" aria-hidden="true" data-final-art></div>
-  <div class="wrap final__inner contact">
-    <div class="contact__copy">
+  <div class="contact-split">
+    <div class="contact-split__edit">
+      <svg class="contact-split__geo" viewBox="0 0 280 240" aria-hidden="true" focusable="false">
+        <polygon points="140,12 268,228 12,228" fill="#58bceb" opacity=".28"/>
+        <polygon points="140,48 232,216 48,216" fill="#00609e" opacity=".45"/>
+        <polygon points="140,84 196,204 84,204" fill="#1f396d" opacity=".7"/>
+        <circle cx="140" cy="168" r="18" fill="#e89b2d"/>
+      </svg>
       <p class="eyebrow reveal">Contact</p>
-      <h2 id="cta-h" class="h1 reveal">Less prep. More judgment.</h2>
+      <h2 id="cta-h" class="h1 reveal">From discovery to live governance</h2>
       <p class="body reveal">Request a demo, start a 30-day guided evaluation, or send a general enquiry. Submissions go through this form.</p>
       <p class="contact__phone reveal"><a class="cta cta--sm" href="tel:+14159350474">+1 415-935-0474</a></p>
+      <ol class="journey reveal">
+        <li>
+          <span class="journey__geo" aria-hidden="true">01</span>
+          <div><h3>Discover</h3><p>Governance workflow and AI-skill assessment. Review board materials and workflows, name a priority committee use case, and map data sources, users, controls, and integration needs.</p></div>
+        </li>
+        <li>
+          <span class="journey__geo" aria-hidden="true">02</span>
+          <div><h3>Configure &amp; Validate</h3><p>Configure a pilot with validated use cases. Set workspaces, roles, and document taxonomy, then validate outputs with board support, compliance, and advisers.</p></div>
+        </li>
+        <li>
+          <span class="journey__geo" aria-hidden="true">03</span>
+          <div><h3>Launch &amp; Scale</h3><p>Production deployment and an expansion roadmap. Launch live board and committee workflows and onboard trustees, officers, and service providers.</p></div>
+        </li>
+      </ol>
     </div>
-    <form class="contact-form reveal" data-contact-form data-form-endpoint="https://formsubmit.co/ajax/hello@fundtrustiq.com" novalidate>
-      <div class="contact-form__hp" aria-hidden="true">
-        <label for="cf-company-website">Company website</label>
-        <input id="cf-company-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
-      </div>
-      <div class="contact-form__row">
-        <div class="field">
-          <label for="cf-name">Name</label>
-          <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-err">
-          <p class="field__err" id="cf-name-err" hidden></p>
+    <div class="contact-split__form">
+      <form class="contact-form reveal" data-contact-form data-form-endpoint="https://formsubmit.co/ajax/hello@fundtrustiq.com" novalidate>
+        <div class="contact-form__hp" aria-hidden="true">
+          <label for="cf-company-website">Company website</label>
+          <input id="cf-company-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="contact-form__row">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-err">
+            <p class="field__err" id="cf-name-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-email">Work Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160" inputmode="email" aria-describedby="cf-email-err">
+            <p class="field__err" id="cf-email-err" hidden></p>
+          </div>
         </div>
         <div class="field">
-          <label for="cf-email">Work Email</label>
-          <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160" inputmode="email" aria-describedby="cf-email-err">
-          <p class="field__err" id="cf-email-err" hidden></p>
+          <label for="cf-org">Organization / Trust</label>
+          <input id="cf-org" name="organization" type="text" autocomplete="organization" required maxlength="160" aria-describedby="cf-org-err">
+          <p class="field__err" id="cf-org-err" hidden></p>
         </div>
-      </div>
-      <div class="field">
-        <label for="cf-org">Organization / Trust</label>
-        <input id="cf-org" name="organization" type="text" autocomplete="organization" required maxlength="160" aria-describedby="cf-org-err">
-        <p class="field__err" id="cf-org-err" hidden></p>
-      </div>
-      <div class="field">
-        <label for="cf-type">Enquiry Type</label>
-        <select id="cf-type" name="enquiry_type" required aria-describedby="cf-type-err">
-          <option value="">Select an enquiry type</option>
-          <option value="Request a Demo">Request a Demo</option>
-          <option value="30-Day Guided Evaluation">30-Day Guided Evaluation</option>
-          <option value="General Enquiry">General Enquiry</option>
-        </select>
-        <p class="field__err" id="cf-type-err" hidden></p>
-      </div>
-      <div class="field">
-        <label for="cf-message">Message</label>
-        <textarea id="cf-message" name="message" rows="5" required maxlength="4000" aria-describedby="cf-message-err"></textarea>
-        <p class="field__err" id="cf-message-err" hidden></p>
-      </div>
-      <button class="contact-form__submit" type="submit">Send enquiry</button>
-      <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
-    </form>
+        <fieldset class="field">
+          <legend>Enquiry Type</legend>
+          <div class="enquiry-pills" role="radiogroup" aria-labelledby="cf-type-label" aria-describedby="cf-type-err">
+            <span id="cf-type-label" class="visually-hidden">Enquiry Type</span>
+            <label><input id="cf-type" type="radio" name="enquiry_type" value="Request a Demo"> Request a Demo</label>
+            <label><input type="radio" name="enquiry_type" value="30-Day Guided Evaluation"> 30-Day Guided Evaluation</label>
+            <label><input type="radio" name="enquiry_type" value="General Enquiry"> General Enquiry</label>
+          </div>
+          <p class="field__err" id="cf-type-err" hidden></p>
+        </fieldset>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" required maxlength="4000" aria-describedby="cf-message-err"></textarea>
+          <p class="field__err" id="cf-message-err" hidden></p>
+        </div>
+        <button class="contact-form__submit" type="submit">Send enquiry</button>
+        <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </div>
 </section>
 </main>
@@ -986,6 +1070,6 @@
 </footer>
 
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/main.js?v=20" defer></script>
+<script src="js/main.js?v=21" defer></script>
 </body>
 </html>
