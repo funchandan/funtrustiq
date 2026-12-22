@@ -11,12 +11,13 @@
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.replace("no-js","js")</script>
 <link rel="stylesheet" href="css/tokens.css?v=21">
-<link rel="stylesheet" href="css/site.css?v=25">
-<link rel="stylesheet" href="css/infographics.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=26">
+<link rel="stylesheet" href="css/infographics.css?v=14">
 <link rel="stylesheet" href="css/lenis.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="page-glow" data-glow aria-hidden="true"><span class="page-glow__orb"></span></div>
 
 <header class="nav" data-nav>
   <div class="nav__inner">
@@ -27,7 +28,7 @@
     <nav class="nav__links" aria-label="Primary">
       <a class="nav__link" href="#modules">Platform</a>
       <a class="nav__link" href="#ai">AI Map</a>
-      <a class="nav__link" href="#meetings">Meetings</a>
+      <a class="nav__link" href="#meetings">For Personas</a>
       <a class="nav__link" href="#security">Security &amp; Trust</a>
     </nav>
     <a class="nav__cta" href="#contact">Request a Demo</a>
@@ -36,7 +37,7 @@
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
     <a href="#modules">Platform</a>
     <a href="#ai">AI Map</a>
-    <a href="#meetings">Meetings</a>
+    <a href="#meetings">For Personas</a>
     <a href="#security">Security &amp; Trust</a>
     <a class="mobile-menu__cta" href="#contact">Request a Demo</a>
   </div>
@@ -278,28 +279,133 @@
   <div class="wrap">
     <h2 id="mo-h" class="h2">One platform for fund boards</h2>
     <p class="lead">Designed for 1940 Act governance.</p>
-    <ol class="flow">
-      <li>
-        <span class="flow__n">1</span>
+  </div>
+
+  <div class="showcase wrap" data-showcase>
+    <article class="phase" data-phase>
+      <div class="phase__copy">
         <h3>Connect</h3>
-        <p>Materials from every provider enter one governed workspace.</p>
-      </li>
-      <li>
-        <span class="flow__n">2</span>
+        <p class="phase__sub">Unified provider intake</p>
+        <p>Ingest, organize, validate, and route materials from internal and service-provider sources into one governed workspace.</p>
+      </div>
+      <figure class="illu illu--connect" data-illu>
+        <div class="illu__canvas">
+          <div class="illu__back" data-illu-back>
+            <div class="illu__chrome"><span>Sample Trust</span><span>Filing packet</span></div>
+            <div class="illu__doc">
+              <p class="illu__k">Incoming materials</p>
+              <p class="illu__title">15(c) contract response</p>
+              <p>Sample series. Received for the governed workspace.</p>
+              <p class="illu__muted">Advisory contract, fee schedule, and expense limitation.</p>
+            </div>
+          </div>
+          <div class="illu__front" data-illu-front>
+            <p class="illu__k">Provider intake</p>
+            <ul class="illu__sources">
+              <li class="is-on"><span class="illu__check" aria-hidden="true"></span><span>Adviser</span><span>Received</span></li>
+              <li><span class="illu__check" aria-hidden="true"></span><span>Legal Counsel</span><span>Received</span></li>
+              <li><span class="illu__check" aria-hidden="true"></span><span>Custodian</span><span>Received</span></li>
+              <li><span class="illu__check illu__check--wait" aria-hidden="true"></span><span>Distributor</span><span>Incoming</span></li>
+            </ul>
+          </div>
+        </div>
+        <figcaption class="visually-hidden">Illustrative Sample Trust intake: a filing packet behind a provider list with Adviser selected.</figcaption>
+      </figure>
+    </article>
+
+    <article class="phase" data-phase>
+      <div class="phase__copy">
         <h3>Orchestrate</h3>
-        <p>Legal, compliance, custodian and distribution work from one request.</p>
-      </li>
-      <li>
-        <span class="flow__n">3</span>
+        <p class="phase__sub">Board package automation</p>
+        <p>Collect, organize, validate, and publish meeting-ready materials. Legal, compliance, custodian, and distribution work from one request.</p>
+      </div>
+      <figure class="illu illu--orchestrate" data-illu>
+        <div class="illu__canvas">
+          <div class="illu__back" data-illu-back>
+            <div class="illu__chrome"><span>Sample Trust</span><span>Committee agenda</span></div>
+            <div class="illu__doc">
+              <p class="illu__k">Contract Committee — 15(c) Review</p>
+              <ol class="illu__agenda">
+                <li><span>1</span> Call to order</li>
+                <li><span>2</span> 15(c) contract and fee decisions</li>
+                <li><span>3</span> Compliance review</li>
+                <li><span>4</span> Documented actions</li>
+              </ol>
+            </div>
+          </div>
+          <div class="illu__front" data-illu-front>
+            <p class="illu__k">Board package</p>
+            <ol class="illu__flow">
+              <li>Collect</li>
+              <li class="is-on">Validate<svg class="illu__pointer" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3.2 19.4 12l-6.1 1.4 3.2 6.5-2.5 1.2-3.2-6.5L5 18.8z" fill="#071530"/></svg></li>
+              <li>Publish to Trustees</li>
+            </ol>
+          </div>
+        </div>
+        <figcaption class="visually-hidden">Illustrative Contract Committee 15(c) agenda behind a package workflow with Validate selected.</figcaption>
+      </figure>
+    </article>
+
+    <article class="phase" data-phase>
+      <div class="phase__copy">
         <h3>Understand</h3>
-        <p>AI summarizes, compares and flags changes for trustee review.</p>
-      </li>
-      <li>
-        <span class="flow__n">4</span>
+        <p class="phase__sub">Document intelligence and delta detection</p>
+        <p>Search, summarize, compare versions, and detect change. Trustees see what changed in the source, not only the latest book.</p>
+      </div>
+      <figure class="illu illu--understand" data-illu>
+        <div class="illu__canvas">
+          <div class="illu__back" data-illu-back>
+            <div class="illu__chrome"><span>Sample Trust</span><span>Fee and expense memo</span></div>
+            <div class="illu__doc">
+              <p class="illu__k">Sample series</p>
+              <p>The adviser describes the contract renewal. Services continue, and the fee schedule is unchanged from the prior period response.</p>
+              <p class="illu__passage"><mark class="illu__hl">The expense-cap paragraph was revised since the prior period response.</mark></p>
+            </div>
+          </div>
+          <div class="illu__front illu__front--callout" data-illu-front>
+            <p class="illu__call">Change detected vs. prior year</p>
+            <p>The expense-cap paragraph was <mark class="illu__hl">revised</mark>. The advisory fee schedule is <mark class="illu__hl">unchanged</mark>.</p>
+            <span class="illu__btn">Inspect source</span>
+          </div>
+        </div>
+        <figcaption class="visually-hidden">Illustrative fee memo with a highlighted expense-cap passage and a change-detected callout.</figcaption>
+      </figure>
+    </article>
+
+    <article class="phase" data-phase>
+      <div class="phase__copy">
         <h3>Evidence</h3>
-        <p>Decisions and actions stay linked to their source.</p>
-      </li>
-    </ol>
+        <p class="phase__sub">Exception, action, and audit trail</p>
+        <p>Identify changes, assign owners, and preserve source-linked decisions, actions, controls, and audit-ready records.</p>
+      </div>
+      <figure class="illu illu--evidence" data-illu>
+        <div class="illu__canvas">
+          <div class="illu__back" data-illu-back>
+            <div class="illu__chrome"><span>Sample Trust</span><span>Governance action</span></div>
+            <div class="illu__doc">
+              <p class="illu__k">Open action</p>
+              <p class="illu__title">Confirm fee schedule with Adviser</p>
+              <p class="illu__muted">Owner: Independent Counsel. Checkpoint: pre-meeting confirmation.</p>
+              <p>Ask whether the expense-cap revision changes the comparative-fee analysis before the 15(c) discussion.</p>
+            </div>
+          </div>
+          <div class="illu__front" data-illu-front>
+            <p class="illu__k">Audit trail and owner</p>
+            <dl class="illu__audit">
+              <div><dt>Status</dt><dd>Open</dd></div>
+              <div><dt>Owner</dt><dd>Independent Counsel</dd></div>
+              <div><dt>Recorded</dt><dd>09:16, Sample Trust cycle</dd></div>
+              <div><dt>Source</dt><dd>15(c) contract response</dd></div>
+              <div><dt>Resolution</dt><dd>Pending human validation</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption class="visually-hidden">Illustrative open action to confirm the fee schedule, with owner, source, and pending validation.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <div class="wrap">
     <p class="flow__out">Less manual preparation. Faster pre-read. Earlier issue visibility. Defensible oversight.</p>
     <p class="human">AI assists with review and preparation. Trustees retain independent judgment and final decision authority.</p>
   </div>
@@ -483,13 +589,13 @@
       <a class="brand" href="#top" aria-label="FundTrust IQ home"><img src="assets/img/logo-mark.svg" alt="" width="30" height="26"><span class="brand__word">FundTrust<span> IQ</span></span></a>
       <p class="foot__tag">Where trust meets innovation</p>
     </div>
-    <nav aria-label="Footer"><a href="#modules">Platform</a><a href="#ai">AI Map</a><a href="#meetings">Meetings</a><a href="#security">Security &amp; Trust</a><a href="#contact">Request a Demo</a></nav>
+    <nav aria-label="Footer"><a href="#modules">Platform</a><a href="#ai">AI Map</a><a href="#meetings">For Personas</a><a href="#security">Security &amp; Trust</a><a href="#contact">Request a Demo</a></nav>
     <address><a href="#contact">Request a Demo</a><a href="tel:+14159350474">+1 415-935-0474</a><a href="https://www.fundtrustiq.com">www.fundtrustiq.com</a></address>
   </div>
   <div class="wrap foot__base"><span>© <span data-year>2026</span> FundTrustIQ</span><span>Patent pending</span></div>
 </footer>
 
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/main.js?v=26" defer></script>
+<script src="js/main.js?v=27" defer></script>
 </body>
 </html>

@@ -240,6 +240,64 @@
     if (px && !RM) { const r = px.parentElement.parentElement.getBoundingClientRect(); px.style.setProperty('--py', ((r.top + r.height / 2 - innerHeight / 2) * -.12) + 'px'); }
   };
 
+  /* ── Platform illustrations: light scroll parallax on the layered cards ── */
+  const illus = $$('[data-illu]');
+  const onIllu = () => {
+    if (RM || !illus.length) return;
+    illus.forEach(fig => {
+      const r = fig.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1);
+      const back = $('[data-illu-back]', fig);
+      const front = $('[data-illu-front]', fig);
+      if (back) back.style.transform = `translate3d(0,${(p * 8).toFixed(1)}px,0)`;
+      if (front) front.style.transform = `translate3d(0,${(p * -12).toFixed(1)}px,0)`;
+    });
+  };
+
+  /* ── Brand-blue glow: trails the cursor and shifts hue through Platform ── */
+  const glow = $('[data-glow]');
+  const glowOrb = glow ? $('.page-glow__orb', glow) : null;
+  const glowHost = $('#modules');
+  let glowX = innerWidth * .62, glowY = innerHeight * .38, glowTX = glowX, glowTY = glowY;
+  let glowR = 88, glowG = 188, glowB = 235, glowTR = glowR, glowTG = glowG, glowTB = glowB;
+  let glowRaf = 0;
+  const mix = (a, b, t) => a + (b - a) * t;
+  const glowHue = () => {
+    if (!glowHost) return;
+    const r = glowHost.getBoundingClientRect();
+    const t = clamp((innerHeight * .35 - r.top) / Math.max(1, r.height), 0, 1);
+    const stops = [[88, 188, 235], [0, 96, 158], [31, 57, 109]];
+    const scaled = t * (stops.length - 1);
+    const i = Math.min(stops.length - 2, Math.floor(scaled));
+    const f = scaled - i;
+    glowTR = mix(stops[i][0], stops[i + 1][0], f);
+    glowTG = mix(stops[i][1], stops[i + 1][1], f);
+    glowTB = mix(stops[i][2], stops[i + 1][2], f);
+  };
+  const paintGlow = () => {
+    glowRaf = 0;
+    if (!glowOrb || RM) return;
+    glowX += (glowTX - glowX) * .08;
+    glowY += (glowTY - glowY) * .08;
+    glowR += (glowTR - glowR) * .06;
+    glowG += (glowTG - glowG) * .06;
+    glowB += (glowTB - glowB) * .06;
+    glowOrb.style.setProperty('--gx', glowX.toFixed(1) + 'px');
+    glowOrb.style.setProperty('--gy', glowY.toFixed(1) + 'px');
+    glowOrb.style.setProperty('--glow-rgb', `${glowR.toFixed(0)},${glowG.toFixed(0)},${glowB.toFixed(0)}`);
+    const settled = Math.abs(glowTX - glowX) < .3 && Math.abs(glowTY - glowY) < .3 && Math.abs(glowTR - glowR) < .4;
+    if (!settled) glowRaf = requestAnimationFrame(paintGlow);
+  };
+  const kickGlow = () => { if (!glowRaf && glowOrb && !RM) glowRaf = requestAnimationFrame(paintGlow); };
+  if (glowOrb && !RM) {
+    glowHue();
+    kickGlow();
+    addEventListener('pointermove', e => {
+      glowTX = e.clientX; glowTY = e.clientY; kickGlow();
+    }, { passive: true });
+  }
+
   /* ── Product demo: 4 steps, loading phases, autoplay only while in view ── */
   const STEP_MS = 7800;
   const demo = $('[data-demo]');
@@ -643,7 +701,7 @@
   }
 
   /* ── Scroll sync. Lenis emits on the same frame it moves the window. ── */
-  const syncScroll = () => { noteScrollHold(); onNav(); onRows(); onParallax(); };
+  const syncScroll = () => { noteScrollHold(); onNav(); onRows(); onParallax(); onIllu(); glowHue(); kickGlow(); };
   let ticking = false;
   const onNativeScroll = () => {
     if (ticking) return;
