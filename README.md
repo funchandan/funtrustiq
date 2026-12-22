@@ -11,10 +11,11 @@
 Static site: plain HTML/CSS/JS with no build step. Fonts are self-hosted. Smooth scrolling is a vendored copy of Lenis (no build step, no CDN).
 
 ```
-index.html          single page (all sections)
+index.html          single page (hero, demo, platform, AI map, security, meetings, contact)
 css/tokens.css      design tokens (colour, type, spacing, radii, motion)
 css/site.css        components + layout
-js/main.js          interactions (nav, fan hero, reveals, story, slider, tabs, smooth scroll)
+css/infographics.css  platform loop, AI pyramid, meetings, trust, contact
+js/main.js          interactions (nav, fan hero, demo, platform loop, AI map, meetings, form, smooth scroll)
 js/vendor/lenis.min.js  Lenis 1.3.27 (MIT) inertia scroll
 css/lenis.css       Lenis rules so it does not fight native sticky or CSS smooth scroll
 assets/img          logo-mark.svg (vector redraw of the deck logo), favicon, boardroom.jpg (from deck p.8)
@@ -22,6 +23,8 @@ assets/fonts        Fraunces (display), Manrope (text), both OFL
 redesign/           alternate static redesign served at /redesign/
 BRAND.md            brand + component guidelines
 ```
+
+The root page keeps the hero and the interactive 15(c) demo, then a self-playing platform operating model, the three-tier AI capability map, Security & Trust, typical board collaboration, and the contact form. Copy stays grounded in the pitch deck and `BRAND.md`. Demo figures are labelled illustrative.
 
 ## Hero headline
 
